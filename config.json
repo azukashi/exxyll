@@ -1,0 +1,5 @@
+{
+  "token": "***REMOVED***",
+  "prefix": "e!",
+  "mongooseConnectionString": "mongodb+srv://***REMOVED***@exxylldb.apsj6.mongodb.net/Aqua"
+}
