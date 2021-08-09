@@ -9,8 +9,8 @@ const {
 module.exports = {
   name: "help",
   description: "Help Commands",
-  aliases: ['h'],
-  emoji: 'ℹ',
+  aliases: ["h"],
+  emoji: "ℹ",
   /**
    * @param {Client} client
    * @param {Message} message
@@ -49,8 +49,12 @@ module.exports = {
     });
 
     const embed = new MessageEmbed()
-      .setDescription("Please choose a category in the dropdown menu!")
-      .setColor("GOLD");
+      .setTitle("Exxyll Help Desk")
+      .setThumbnail(client.user.displayAvatarURL({ size: 512 }))
+      .setDescription(
+        "Please choose a category in the dropdown menu!\n\nFor information about usage, or something about commands, You can [Read the Docs](https://google.com) for more info!"
+      )
+      .setColor("BLUE");
 
     const components = (state) => [
       new MessageActionRow().addComponents(
@@ -90,9 +94,13 @@ module.exports = {
       );
 
       const categoryEmbed = new MessageEmbed()
-        .setTitle(`${emojis[directory.toLowerCase()]} ${formatString(directory)} Commands`)
+        .setTitle(
+          `${emojis[directory.toLowerCase()]} ${formatString(
+            directory
+          )} Commands`
+        )
         .setDescription(`Here are the list of commands!`)
-        .setColor('GOLD')
+        .setColor("BLUE")
         .addFields(
           category.commands.map((cmd) => {
             return {
