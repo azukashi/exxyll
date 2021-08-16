@@ -46,8 +46,8 @@ module.exports = {
       .setColor("BLUE")
       .setThumbnail(interaction.user.displayAvatarURL({ dynamic: true }))
       .setTitle("🎱 8ball")
-      .addField(`**${interaction.user.username}'s Question**`, question)
-      .addField(`**8ball says**`, responses[response])
+      .addField(`${interaction.user.username}'s Question`, question)
+      .addField(`8ball says`, responses[response])
       .setTimestamp();
 
     interaction.followUp({ embeds: [embed] });
