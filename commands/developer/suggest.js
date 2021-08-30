@@ -4,6 +4,8 @@ module.exports = {
   name: "suggest",
   description: "Suggest a Features or Something to Developers.",
   emoji: "❔",
+  userperm: ["SEND_MESSAGES"],
+  botperm: ["SEND_MESSAGES"],
   /**
    * @param {Client} client
    * @param {Message} message
@@ -11,11 +13,11 @@ module.exports = {
    */
   run: async (client, message, args) => {
     const wc = new WebhookClient(
-      "849144486013042719",
+      "881846267293089792",
       "***REMOVED***"
     );
     const query = args.join(" ");
-    if (!query) return message.reply(`Please specify a suggestion!`);
+    if (!query) return message.reply({content: `Please specify a suggestion!`});
     const suggestEmbed = new MessageEmbed()
       .setTitle(`New Suggestion!`)
       .setDescription(query)
