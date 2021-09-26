@@ -1,5 +1,4 @@
 {
-  "token": "***REMOVED***",
   "prefix": "e!",
-  "mongooseConnectionString": "mongodb+srv://***REMOVED***@exxylldb.apsj6.mongodb.net/exxyll-dev"
+  "ownerId": "788260234409672754"
 }
