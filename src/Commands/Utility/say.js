@@ -5,7 +5,7 @@ module.exports = {
     description: 'Echo a text',
     aliases: ['echo'],
     emoji: '💬',
-    userperm: ['SEND_MESSAGES'],
+    userperm: ['MANAGE_MESSAGES'],
     botperm: ['SEND_MESSAGES'],
     /**
      * @param {Client} client
@@ -15,7 +15,6 @@ module.exports = {
     run: async (client, message, args) => {
         const arg = args.join(' ');
         if (!arg) return;
-        message.channel.send({ content: arg });
-        message.delete();
+        message.channel.send({ content: arg, allowedMentions: { parse: [] } });
     },
 };

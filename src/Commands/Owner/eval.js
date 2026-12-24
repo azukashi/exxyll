@@ -1,6 +1,7 @@
 require('dotenv').config();
 const { Client, Message, MessageEmbed } = require('discord.js');
 const { inspect } = require('util');
+const { isOwner } = require('../../Utility/permissions');
 
 module.exports = {
     name: 'eval',
@@ -15,7 +16,7 @@ module.exports = {
      * @param {String[]} args
      */
     run: async (client, message, args) => {
-        if (!message.author.id === process.env.OWNERID) return;
+        if (!isOwner(message.author.id, process.env.OWNERID)) return;
         const code = args.join(' ');
         if (!code) return message.reply('Please provide some code to evaluate!');
 
@@ -41,8 +42,8 @@ module.exports = {
             message.channel.send({
                 embeds: [
                     new MessageEmbed()
-                        .setTitle(`❌ | Evaluated content too long to displayed`)
-                        .setDescription(`Error Logs\n\`\`\`yml\n${error}\n\`\`\``)
+                        .setTitle(`Evaluation failed`)
+                        .setDescription(`Error Logs\n\`\`\`yml\n${err}\n\`\`\``)
                         .setColor('#FF0000')
                         .setFooter({ text: `Evaluated by : ${message.author.tag}` }),
                 ],

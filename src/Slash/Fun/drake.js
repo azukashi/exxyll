@@ -28,7 +28,10 @@ module.exports = {
     run: async (client, interaction, args) => {
         const [text_1] = args;
         const [text_2] = args;
-        const res = await fetch(`https://frenchnoodles.xyz/api/endpoints/drake/?text1=${text_1}&text2=${text_2}`, {});
+        const res = await fetch(
+            `https://api.popcat.xyz/drake?text1=${encodeURIComponent(text_1)}&text2=${encodeURIComponent(text_2)}`,
+            { timeout: 8000 },
+        );
         let buffer = await res.buffer();
         const drakememe = new MessageAttachment(buffer);
         interaction.followUp({ files: [buffer] });
