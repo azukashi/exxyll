@@ -1,6 +1,6 @@
 const { ShardingManager } = require('discord.js');
 const moment = require('moment');
-const chalk = require('chalk');
+const chalk = require('chalk').default;
 require('dotenv').config();
 
 const manager = new ShardingManager('./index.js', {

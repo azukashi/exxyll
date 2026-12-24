@@ -1,6 +1,6 @@
 require('dotenv').config;
 const client = require('../../index');
-const chalk = require('chalk');
+const chalk = require('chalk').default;
 const prefix = process.env.PREFIX;
 
 client.on('ready', async () => {
