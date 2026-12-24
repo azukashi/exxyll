@@ -18,7 +18,7 @@ module.exports = {
         if (!textd) return message.reply('Please specify a text to be converted!');
         const {
             data: { text },
-        } = await axios.get(`https://api.popcatdev.repl.co/doublestruck?text=${textd}`);
+        } = await axios.get('https://api.popcat.xyz/doublestruck', { params: { text: textd }, timeout: 8000 });
         const uri = text;
         message.channel.send({ content: uri });
     },
