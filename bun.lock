@@ -5,7 +5,7 @@
     "": {
       "name": "exxyll",
       "dependencies": {
-        "@iamtraction/google-translate": "2.0.1",
+        "@iamtraction/google-translate": "3.0.0",
         "anilist-node": "1.14.1",
         "axios": "1.22.0",
         "canvacord": "5.4.10",
@@ -173,7 +173,7 @@
 
     "@discordjs/ws": ["@discordjs/ws@0.8.3", "", { "dependencies": { "@discordjs/collection": "1.5.1", "@discordjs/rest": "1.7.1", "@discordjs/util": "0.3.1", "@sapphire/async-queue": "1.5.0", "@types/ws": "8.5.4", "@vladfrangu/async_event_emitter": "2.2.2", "discord-api-types": "0.37.42", "tslib": "2.5.0", "ws": "8.13.0" } }, "sha512-hcYtppanjHecbdNyCKQNH2I4RP9UrphDgmRgLYrATEQF1oo4sYSve7ZmGsBEXSzH72MO2tBPdWSThunbxUVk0g=="],
 
-    "@iamtraction/google-translate": ["@iamtraction/google-translate@2.0.1", "", { "dependencies": { "undici": "5.22.1" } }, "sha512-kOTkt23zflxpgxLIe9tLvDU8IvNscXYbgMSXydNkZGWDtJ75YJiU3v7EBz+t7h/gSiY7sT5r4dlFkMrHCl+N6A=="],
+    "@iamtraction/google-translate": ["@iamtraction/google-translate@3.0.0", "", { "dependencies": { "undici": "^8.10.0" } }, "sha512-j2b3ZU/c/qHsHPP2PPQt3vAEsfscSbpvpiI4t4l4ps+KrUEwqNBy5T2optNxn6tcV1mAY6t9J7RJzbILQUeq2Q=="],
 
     "@mongodb-js/saslprep": ["@mongodb-js/saslprep@1.1.0", "", { "dependencies": { "sparse-bitfield": "3.0.3" } }, "sha512-Xfijy7HvfzzqiOAhAepF4SGN5e9leLkMvg/OPOF97XemjfVCYN/oWa75wnkc6mltMSTwY+XlbhWgUOJmkFspSw=="],
 
@@ -601,7 +601,7 @@
 
     "undefsafe": ["undefsafe@2.0.5", "", {}, "sha512-WxONCrssBM8TSPRqN5EmsjVrsv4A8X12J4ArBiiayv3DyyG3ZlIg6yysuuSYdZsVz3TKcTg2fd//Ujd4CHV1iA=="],
 
-    "undici": ["undici@5.22.1", "", { "dependencies": { "busboy": "1.6.0" } }, "sha512-Ji2IJhFXZY0x/0tVBXeQwgPlLWw13GVzpsWPQ3rV50IFMMof2I55PZZxtm4P6iNq+L5znYN9nSTAq0ZyE6lSJw=="],
+    "undici": ["undici@8.14.1", "", {}, "sha512-mZ8eZekRw1Cv94xAigmXNwZJqvLz8VSt4w61TYkf61twqjTMog818vNzOIbnnuUeyWE5VrKQHG3607WVwRHEGQ=="],
 
     "uri-js": ["uri-js@4.4.1", "", { "dependencies": { "punycode": "2.3.0" } }, "sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg=="],
 
@@ -649,6 +649,8 @@
 
     "@discordjs/rest/discord-api-types": ["discord-api-types@0.37.42", "", {}, "sha512-1Huaj9cQ1W7/uryS8MZs/tZemnoKB94thM1cE40lep3rpU3q7WHqkdjN/veX0prTkYlPhcyLd/DeF/pBO8X8oQ=="],
 
+    "@discordjs/rest/undici": ["undici@5.22.1", "", { "dependencies": { "busboy": "1.6.0" } }, "sha512-Ji2IJhFXZY0x/0tVBXeQwgPlLWw13GVzpsWPQ3rV50IFMMof2I55PZZxtm4P6iNq+L5znYN9nSTAq0ZyE6lSJw=="],
+
     "@discordjs/ws/@discordjs/collection": ["@discordjs/collection@1.5.1", "", {}, "sha512-aWEc9DCf3TMDe9iaJoOnO2+JVAjeRNuRxPZQA6GVvBf+Z3gqUuWYBy2NWh4+5CLYq5uoc3MOvUQ5H5m8CJBqOA=="],
 
     "@discordjs/ws/discord-api-types": ["discord-api-types@0.37.42", "", {}, "sha512-1Huaj9cQ1W7/uryS8MZs/tZemnoKB94thM1cE40lep3rpU3q7WHqkdjN/veX0prTkYlPhcyLd/DeF/pBO8X8oQ=="],
@@ -690,6 +692,8 @@
     "discord-together/discord.js/@discordjs/collection": ["@discordjs/collection@1.5.1", "", {}, "sha512-aWEc9DCf3TMDe9iaJoOnO2+JVAjeRNuRxPZQA6GVvBf+Z3gqUuWYBy2NWh4+5CLYq5uoc3MOvUQ5H5m8CJBqOA=="],
 
     "discord-together/discord.js/discord-api-types": ["discord-api-types@0.37.42", "", {}, "sha512-1Huaj9cQ1W7/uryS8MZs/tZemnoKB94thM1cE40lep3rpU3q7WHqkdjN/veX0prTkYlPhcyLd/DeF/pBO8X8oQ=="],
+
+    "discord-together/discord.js/undici": ["undici@5.22.1", "", { "dependencies": { "busboy": "1.6.0" } }, "sha512-Ji2IJhFXZY0x/0tVBXeQwgPlLWw13GVzpsWPQ3rV50IFMMof2I55PZZxtm4P6iNq+L5znYN9nSTAq0ZyE6lSJw=="],
 
     "discord-xp/mongoose/bson": ["bson@1.1.6", "", {}, "sha512-EvVNVeGo4tHxwi8L6bPj3y3itEvStdwvvlojVxxbyYfoaxJ6keLgrTuKdyfEAszFK+H3olzBuafE0yoh0D1gdg=="],
 
