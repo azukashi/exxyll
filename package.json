@@ -19,7 +19,7 @@
     "author": "Falcxxdev <me@falcxxdev.cyou>",
     "license": "MIT",
     "dependencies": {
-        "@iamtraction/google-translate": "2.0.1",
+        "@iamtraction/google-translate": "3.0.0",
         "anilist-node": "1.14.1",
         "axios": "1.22.0",
         "canvacord": "5.4.10",
