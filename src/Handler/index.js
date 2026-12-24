@@ -1,6 +1,6 @@
 const { glob } = require('glob');
 const { promisify } = require('util');
-const chalk = require('chalk');
+const chalk = require('chalk').default;
 
 const globPromise = promisify(glob);
 

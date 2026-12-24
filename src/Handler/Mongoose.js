@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const chalk = require('chalk');
+const chalk = require('chalk').default;
 
 module.exports = async () => {
     if (!process.env.MONGO) throw new Error('Missing required environment variable: MONGO');
