@@ -27,7 +27,7 @@
         "discord-together": "1.4.2",
         "discord-xp": "1.1.16",
         "discord.js": "13.17.1",
-        "dotenv": "16.6.1",
+        "dotenv": "18.0.10",
         "glob": "8.1.0",
         "moment": "2.31.0",
         "mongoose": "6.13.15",
