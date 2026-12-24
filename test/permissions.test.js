@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { isOwner, hasPermissions } = require('../src/Utility/permissions');
+const { isOwner, hasPermissions, canModerate } = require('../src/Utility/permissions');
 
 const memberWith = permissions => ({
     permissions: {
@@ -20,4 +20,14 @@ test('hasPermissions requires every listed permission', () => {
     assert.equal(hasPermissions(memberWith(['SEND_MESSAGES']), ['BAN_MEMBERS', 'SEND_MESSAGES']), false);
     assert.equal(hasPermissions(memberWith(['SEND_MESSAGES'])), true);
     assert.equal(hasPermissions(null, ['BAN_MEMBERS']), false);
+});
+
+test('canModerate requires a higher role and rejects self moderation', () => {
+    const actor = { id: '1', guild: { ownerId: '9' }, roles: { highest: { position: 10 } } };
+    const lower = { id: '2', roles: { highest: { position: 5 } } };
+    const equal = { id: '3', roles: { highest: { position: 10 } } };
+    assert.equal(canModerate(actor, lower), true);
+    assert.equal(canModerate(actor, equal), false);
+    assert.equal(canModerate(actor, actor), false);
+    assert.equal(canModerate({ ...actor, id: '9' }, equal), true);
 });

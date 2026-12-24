@@ -1,4 +1,5 @@
 const { Client, Message, MessageEmbed } = require('discord.js');
+const { canModerate } = require('../../Utility/permissions');
 
 module.exports = {
     name: 'ban',
@@ -16,10 +17,8 @@ module.exports = {
         const member = message.mentions.members.first();
         if (!member) return message.reply({ content: 'Please mention a member to ban!' });
 
-        if (message.member.roles.highest.position <= member.roles.highest.position)
-            return message.reply({
-                content: "You can't punish because u either have the same role or your role is lower.",
-            });
+        if (!canModerate(message.member, member))
+            return message.reply({ content: 'You cannot ban a member with an equal or higher role.' });
 
         const reason = args.slice(1).join(' ') || 'No Reason Provided';
         const memberPfp = client.users.cache.get(member.id).displayAvatarURL({ size: 512, dynamic: true });
@@ -27,18 +26,19 @@ module.exports = {
             .setTitle(`Successfully banned ${member.user.username} from this server!`)
             .setThumbnail(memberPfp)
             .addFields(
-                { name: 'Banned user', value: member },
+                { name: 'Banned user', value: `<@${member.id}>` },
                 { name: 'Moderator', value: `<@${message.author.id}>` },
                 { name: 'Reason', value: reason },
             )
             .setColor('RED')
             .setTimestamp();
 
-        await member.ban({ reason }).catch(err =>
-            message.channel.send({
-                content: `An error has been occured while trying to ban!\nError message :\n\`\`\`yml\n${err}\n\`\`\``,
-            }),
-        );
+        try {
+            await member.ban({ reason });
+        } catch (err) {
+            console.log(err);
+            return message.reply({ content: 'I could not ban that member. Check my role position and permissions.' });
+        }
         message.channel.send({ embeds: [embed] });
     },
 };
