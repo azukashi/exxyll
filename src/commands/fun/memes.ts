@@ -1,5 +1,6 @@
 import { EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
+import { embedColors } from '../../libs/embed';
 
 interface Meme {
     title: string;
@@ -23,7 +24,7 @@ const command: Command = {
         const embed = new EmbedBuilder()
             .setTitle(meme.title)
             .setURL(meme.link)
-            .setColor('#5865F2')
+            .setColor(embedColors.accent)
             .setImage(meme.content.image)
             .setFooter({ text: `r/${meme.subreddit}` });
         return ctx.send({ embeds: [embed] });

@@ -1,5 +1,6 @@
 import { EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
+import { embedColors } from '../../libs/embed';
 
 const command: Command = {
     name: 'nuke',
@@ -21,7 +22,7 @@ const command: Command = {
             await channel.delete();
             const embed = new EmbedBuilder()
                 .setTitle('This channel has been nuked.')
-                .setColor('#ED4245')
+                .setColor(embedColors.danger)
                 .setFooter({ text: `Action performed by ${ctx.user.tag}` });
             const sent = await clone.send({ embeds: [embed] });
             setTimeout(() => sent.delete().catch(() => {}), 7000);

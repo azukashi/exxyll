@@ -1,5 +1,6 @@
-import { ApplicationCommandOptionType, EmbedBuilder, PermissionFlagsBits, type User } from 'discord.js';
+import { ApplicationCommandOptionType, EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
+import { resolveUser } from '../../libs/context';
 
 const command: Command = {
     name: 'hug',
@@ -17,12 +18,7 @@ const command: Command = {
         },
     ],
     async execute(ctx) {
-        const option = ctx.options.get('user');
-        const user =
-            ctx.message?.mentions.users.first() ??
-            (typeof option === 'string'
-                ? await ctx.client.users.fetch(option).catch(() => undefined)
-                : (option as User | undefined));
+        const user = await resolveUser(ctx);
         if (!user) return ctx.reply('Please mention a user!');
         if (user.id === ctx.user.id) return ctx.reply(`No, U can't hug yourself.`);
         if (user.id === ctx.client.user?.id) return ctx.reply(`No, U can't hug me.`);

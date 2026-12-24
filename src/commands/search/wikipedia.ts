@@ -1,5 +1,6 @@
 import { ApplicationCommandOptionType, EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
+import { textOption } from '../../libs/context';
 
 interface WikipediaSummary {
     title?: string;
@@ -25,7 +26,7 @@ const command: Command = {
         },
     ],
     async execute(ctx) {
-        const query = (ctx.options.get('query') as string | undefined) ?? ctx.args.join(' ');
+        const query = textOption(ctx, 'query');
         if (!query) return ctx.reply('Please specify a query to search!');
         const response = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(query)}`, {
             signal: AbortSignal.timeout(8000),

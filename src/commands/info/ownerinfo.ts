@@ -1,5 +1,6 @@
 import { EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
+import { embedColors } from '../../libs/embed';
 
 const command: Command = {
     name: 'ownerinfo',
@@ -21,7 +22,7 @@ const command: Command = {
                 { name: 'Working on', value: 'Bot development, maintenance, code review' },
                 { name: 'GitHub', value: '[azukashi](https://github.com/azukashi)' },
             )
-            .setColor(owner.hexAccentColor ?? '#5865F2');
+            .setColor(owner.hexAccentColor ?? embedColors.accent);
         return ctx.send({ embeds: [embed] });
     },
 };

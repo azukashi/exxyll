@@ -1,5 +1,6 @@
 import { EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
+import { embedColors } from '../../libs/embed';
 
 const command: Command = {
     name: 'emojilist',
@@ -16,7 +17,7 @@ const command: Command = {
         const description = `**Animated [${animated.size}]**:\n${list(animated)}\n\n**Standard [${standard.size}]**:\n${list(standard)}`;
         const embed = new EmbedBuilder()
             .setTitle(`😀 Emojis of ${ctx.guild.name}`)
-            .setColor('#5865F2')
+            .setColor(embedColors.accent)
             .setThumbnail(ctx.guild.iconURL({ extension: 'png', size: 512 }))
             .setDescription(description.length > 4096 ? `${description.slice(0, 4093)}...` : description)
             .setFooter({

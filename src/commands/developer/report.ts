@@ -1,5 +1,7 @@
 import { ApplicationCommandOptionType, EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
+import { embedColors } from '../../libs/embed';
+import { textOption } from '../../libs/context';
 
 const command: Command = {
     name: 'report',
@@ -17,7 +19,7 @@ const command: Command = {
         },
     ],
     async execute(ctx) {
-        const query = String(ctx.options.get('details') ?? ctx.args.join(' ')).trim();
+        const query = textOption(ctx, 'details').trim();
         if (!query) return ctx.reply('Please describe the bug!');
         const owner = await ctx.client.users.fetch(process.env.OWNERID ?? '788260234409672754').catch(() => null);
         const bug = new EmbedBuilder()
@@ -27,7 +29,7 @@ const command: Command = {
                 { name: 'Bug details', value: query.slice(0, 1024) },
                 { name: 'Reported by', value: `${ctx.user.tag} from **${ctx.guild.name}** (${ctx.user.id})` },
             )
-            .setColor('#FF0000')
+            .setColor(embedColors.error)
             .setTimestamp();
         await owner?.send({ embeds: [bug] }).catch(() => {});
         const thanks = new EmbedBuilder()
@@ -35,7 +37,7 @@ const command: Command = {
             .setDescription(
                 `<@${ctx.user.id}>, sorry for the inconvenience, and thanks for reporting the issue!\nYour report is now being reviewed by our staff.`,
             )
-            .setColor('#FF0000')
+            .setColor(embedColors.error)
             .setTimestamp();
         return ctx.send({ embeds: [thanks] });
     },

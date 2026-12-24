@@ -1,6 +1,7 @@
 import { ApplicationCommandOptionType, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
 import Prefix from '../../models/Prefix';
+import { textOption } from '../../libs/context';
 
 const command: Command = {
     name: 'set-prefix',
@@ -18,7 +19,7 @@ const command: Command = {
         },
     ],
     async execute(ctx) {
-        const prefix = String(ctx.options.get('new_prefix') ?? ctx.args.join(' ')).trim();
+        const prefix = textOption(ctx, 'new_prefix').trim();
         if (!prefix || prefix.length > 5 || /\s/.test(prefix)) {
             return ctx.reply('Please specify a prefix of at most 5 characters, without spaces.');
         }

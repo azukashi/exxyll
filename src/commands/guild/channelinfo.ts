@@ -1,5 +1,6 @@
 import { ApplicationCommandOptionType, ChannelType, EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
+import { embedColors } from '../../libs/embed';
 
 const typeNames: Partial<Record<ChannelType, string>> = {
     [ChannelType.GuildText]: 'Text Channel',
@@ -37,7 +38,7 @@ const command: Command = {
 
         const embed = new EmbedBuilder()
             .setTitle('💬 Channel Information')
-            .setColor('#5865F2')
+            .setColor(embedColors.accent)
             .setThumbnail(ctx.guild.iconURL({ extension: 'png' }))
             .setDescription(`Information about <#${channel.id}>`)
             .addFields(

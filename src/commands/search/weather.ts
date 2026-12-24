@@ -1,5 +1,6 @@
 import { ApplicationCommandOptionType, EmbedBuilder, PermissionFlagsBits, type ColorResolvable } from 'discord.js';
 import type { Command } from '../../types';
+import { textOption } from '../../libs/context';
 
 interface WeatherResult {
     current: {
@@ -38,7 +39,7 @@ const command: Command = {
         },
     ],
     async execute(ctx) {
-        const location = (ctx.options.get('location') as string | undefined) ?? ctx.args.join(' ');
+        const location = textOption(ctx, 'location');
         if (!location) {
             const embed = new EmbedBuilder().setTitle('Error usage').setDescription('Usage: weather <place>');
             return ctx.send({ embeds: [embed] });

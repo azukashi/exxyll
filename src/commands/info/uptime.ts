@@ -1,5 +1,6 @@
 import { EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
+import { embedColors } from '../../libs/embed';
 
 const command: Command = {
     name: 'uptime',
@@ -14,7 +15,7 @@ const command: Command = {
         const embed = new EmbedBuilder()
             .setTitle('🕘 Uptime')
             .setDescription(`\`\`\`yml\nStatus : Online\nUptime : ${pretty}\n\`\`\``)
-            .setColor(ctx.guild.members.me?.displayHexColor ?? '#5865F2');
+            .setColor(ctx.guild.members.me?.displayHexColor ?? embedColors.accent);
         return ctx.send({ embeds: [embed] });
     },
 };
