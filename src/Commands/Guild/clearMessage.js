@@ -13,12 +13,12 @@ module.exports = {
      * @param {String[]} args
      */
     run: async (client, message, args) => {
-        const amount = Number(args[0], 10) || parseInt(args[0]);
+        const amount = parseInt(args[0], 10);
         if (isNaN(amount) || !Number.isInteger(amount))
             return message.reply({
                 content: `Please enter a number of message to clear!`,
             });
-        if (amount <= 2 || amount > 100)
+        if (amount < 2 || amount > 100)
             return message.reply({
                 content: `Please enter a number of message between 2 and 100`,
             });
@@ -26,10 +26,12 @@ module.exports = {
             await message.delete();
             await message.channel.bulkDelete(amount).then(async m => {
                 let embed = new MessageEmbed()
-                    .setColor('0x#00ffff')
+                    .setColor('#00FFFF')
                     .setDescription(`:white_check_mark:  Cleared **${m.size}**/**${amount}** messages!`);
 
-                message.channel.send({ embeds: [embed] }).then(msg => msg.delete({ timeout: 4000 }));
+                message.channel
+                    .send({ embeds: [embed] })
+                    .then(msg => setTimeout(() => msg.delete().catch(() => {}), 4000));
             });
         } catch (e) {
             console.log(e);
