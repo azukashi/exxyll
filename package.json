@@ -20,13 +20,11 @@
     "author": "Azukashiic",
     "license": "MIT",
     "dependencies": {
-        "@iamtraction/google-translate": "3.0.0",
         "canvacord": "6.0.4",
         "chalk": "6.0.1",
         "discord.js": "14.29.0",
         "mongoose": "9.13.6",
-        "snakecord": "1.0.9",
-        "ytsr": "3.8.4"
+        "snakecord": "1.0.9"
     },
     "devDependencies": {
         "@types/bun": "1.5.0",
