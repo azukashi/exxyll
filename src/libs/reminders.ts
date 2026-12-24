@@ -1,5 +1,6 @@
 import type { ExxyllClient } from '../types';
 import { Reminder, type ReminderDocument } from '../models/Reminder';
+import { logError } from './log';
 
 const MAX_TIMEOUT = 2_147_483_647;
 const timers = new Map<string, NodeJS.Timeout>();
@@ -10,19 +11,32 @@ interface StoredReminder extends ReminderDocument {
 
 const deliver = async (client: ExxyllClient, reminder: StoredReminder): Promise<void> => {
     timers.delete(String(reminder._id));
+    const remove = () =>
+        Reminder.deleteOne({ _id: reminder._id }).catch(err =>
+            logError('reminder-delete', err, { reminder: String(reminder._id) }),
+        );
+    let channel;
     try {
-        const channel = await client.channels.fetch(reminder.channelId).catch(() => null);
-        if (channel?.isTextBased() && 'send' in channel) {
-            await channel.send({
-                content: `<@${reminder.userId}> ${reminder.text}`,
-                allowedMentions: { users: [reminder.userId] },
-            });
-        }
+        channel = await client.channels.fetch(reminder.channelId);
     } catch (err) {
-        console.error('Failed to deliver reminder', err);
-    } finally {
-        await Reminder.deleteOne({ _id: reminder._id }).catch(() => null);
+        if ((err as { code?: number }).code === 10003) await remove();
+        else logError('reminder-deliver', err, { reminder: String(reminder._id), channel: reminder.channelId });
+        return;
     }
+    if (!channel?.isTextBased() || !('send' in channel)) {
+        await remove();
+        return;
+    }
+    try {
+        await channel.send({
+            content: `<@${reminder.userId}> ${reminder.text}`,
+            allowedMentions: { users: [reminder.userId] },
+        });
+    } catch (err) {
+        logError('reminder-deliver', err, { reminder: String(reminder._id), channel: reminder.channelId });
+        return;
+    }
+    await remove();
 };
 
 const arm = (client: ExxyllClient, reminder: StoredReminder): void => {

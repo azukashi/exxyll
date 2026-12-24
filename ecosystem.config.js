@@ -6,6 +6,8 @@ module.exports = {
             interpreter: 'bun',
             exec_mode: 'fork',
             exp_backoff_restart_delay: 100,
+            max_restarts: 10,
+            min_uptime: '10s',
             watch: false,
         },
     ],
