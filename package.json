@@ -1,24 +1,22 @@
 {
     "name": "exxyll",
     "version": "2.3.0",
-    "main": "dist/src/index.js",
+    "main": "src/index.ts",
     "scripts": {
-        "build": "tsc",
+        "start": "bun src/index.ts",
+        "dev": "bun --watch src/index.ts",
+        "shard": "bun src/scripts/shard.ts",
         "typecheck": "tsc --noEmit",
-        "start": "node dist/src/index.js",
-        "prod:start": "pm2 start ecosystem.config.js",
-        "dev": "bun run --watch src/index.ts",
-        "shard": "node dist/src/scripts/shard.js",
-        "test": "bun run build && node --test dist/test/*.test.js",
+        "test": "bun test",
         "lint": "prettier -c .",
         "format": "prettier -w .",
         "setup-env": "./src/Scripts/env_setup.sh"
     },
     "packageManager": "bun@1.5.0",
     "engines": {
-        "node": "24.x"
+        "bun": ">=1.5.0"
     },
-    "author": "Falcxxdev <me@falcxxdev.cyou>",
+    "author": "Azukashiic",
     "license": "MIT",
     "dependencies": {
         "@iamtraction/google-translate": "3.0.0",
@@ -26,7 +24,6 @@
         "canvacord": "6.0.4",
         "chalk": "6.0.1",
         "discord.js": "14.29.0",
-        "dotenv": "16.6.1",
         "mongoose": "6.13.15",
         "snakecord": "1.0.9",
         "sourcebin": "4.3.6",
@@ -34,8 +31,16 @@
         "ytsr": "3.8.4"
     },
     "devDependencies": {
+        "@types/bun": "1.5.0",
         "@types/node": "24.19.5",
-        "nodemon": "3.1.14",
         "typescript": "5.9.3"
+    },
+    "prettier": {
+        "arrowParens": "avoid",
+        "bracketSpacing": true,
+        "endOfLine": "lf",
+        "printWidth": 120,
+        "singleQuote": true,
+        "tabWidth": 4
     }
 }

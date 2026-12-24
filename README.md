@@ -5,7 +5,7 @@
 
 ### Requirements
 
-Node.js 24 LTS with Bun as the package manager. The bot is written in TypeScript on discord.js v14 and compiles to `dist/` before it runs.
+Bun 1.5 or newer. Bun is the package manager, the TypeScript runtime, and the test runner. No build step and no Node.js required.
 
 ### Install dependencies
 
@@ -23,7 +23,6 @@ $ bun run setup-env
 ### Run production server
 
 ```bash
-$ bun run build
 $ bun start
 ```
 

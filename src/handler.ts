@@ -11,18 +11,18 @@ import {
     type MessageCreateOptions,
 } from 'discord.js';
 import type { Command, CommandContext, ExxyllClient } from './types';
-import { hasPermissions } from './utils/permissions';
-import { appendXp } from './utils/levelling';
+import { hasPermissions } from './libs/permissions';
+import { appendXp } from './libs/levelling';
 
 const xpCooldowns = new Map<string, number>();
 
-export function loadCommands(client: ExxyllClient): void {
-    const root = join(__dirname, 'commands');
+export async function loadCommands(client: ExxyllClient): Promise<void> {
+    const root = join(import.meta.dir, 'commands');
     for (const category of readdirSync(root, { withFileTypes: true })) {
         if (!category.isDirectory()) continue;
         for (const file of readdirSync(join(root, category.name))) {
             if (!file.endsWith('.js') && !file.endsWith('.ts')) continue;
-            const command = require(join(root, category.name, file)).default as Command;
+            const command = (await import(join(root, category.name, file))).default as Command;
             if (!command?.name) continue;
             client.commands.set(command.name, command);
             for (const alias of command.aliases ?? []) client.aliases.set(alias, command.name);
