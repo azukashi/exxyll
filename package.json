@@ -12,8 +12,9 @@
         "format": "prettier -w .",
         "setup-env": "./src/Scripts/env_setup.sh"
     },
+    "packageManager": "bun@1.4.4",
     "engines": {
-        "node": "20.x"
+        "node": "24.x"
     },
     "author": "Falcxxdev <me@falcxxdev.cyou>",
     "license": "MIT",
