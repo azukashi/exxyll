@@ -5,7 +5,7 @@ import { resolveTarget } from '../../libs/context';
 const command: Command = {
     name: 'avatar',
     description: "Show a user's avatar",
-    category: 'user',
+    category: 'User',
     aliases: ['pfp'],
     emoji: '👤',
     userPermissions: [PermissionFlagsBits.SendMessages],

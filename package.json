@@ -10,7 +10,7 @@
         "test": "bun test",
         "lint": "prettier -c .",
         "format": "prettier -w .",
-        "setup-env": "./src/Scripts/env_setup.sh",
+        "setup-env": "./src/scripts/env_setup.sh",
         "prod:start": "pm2 start ecosystem.config.js"
     },
     "packageManager": "bun@1.5.0",
@@ -21,19 +21,17 @@
     "license": "MIT",
     "dependencies": {
         "@iamtraction/google-translate": "3.0.0",
-        "anilist-node": "1.14.1",
         "canvacord": "6.0.4",
         "chalk": "6.0.1",
         "discord.js": "14.29.0",
-        "mongoose": "6.13.15",
+        "mongoose": "9.13.6",
         "snakecord": "1.0.9",
-        "sourcebin": "4.3.6",
-        "weather-js": "2.0.0",
         "ytsr": "3.8.4"
     },
     "devDependencies": {
         "@types/bun": "1.5.0",
         "@types/node": "24.19.5",
+        "prettier": "3.10.3",
         "typescript": "5.9.3"
     },
     "prettier": {

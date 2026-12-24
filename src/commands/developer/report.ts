@@ -2,11 +2,12 @@ import { ApplicationCommandOptionType, EmbedBuilder, PermissionFlagsBits } from 
 import type { Command } from '../../types';
 import { embedColors } from '../../libs/embed';
 import { textOption } from '../../libs/context';
+import { config } from '../../libs/config';
 
 const command: Command = {
     name: 'report',
     description: 'Report a bug or something to the developers',
-    category: 'developer',
+    category: 'Developer',
     emoji: '❗',
     userPermissions: [PermissionFlagsBits.SendMessages],
     botPermissions: [PermissionFlagsBits.SendMessages],
@@ -21,7 +22,7 @@ const command: Command = {
     async execute(ctx) {
         const query = textOption(ctx, 'details').trim();
         if (!query) return ctx.reply('Please describe the bug!');
-        const owner = await ctx.client.users.fetch(process.env.OWNERID ?? '788260234409672754').catch(() => null);
+        const owner = await ctx.client.users.fetch(config.ownerId).catch(() => null);
         const bug = new EmbedBuilder()
             .setTitle('New bug reported!')
             .setThumbnail(ctx.user.displayAvatarURL())
@@ -31,7 +32,13 @@ const command: Command = {
             )
             .setColor(embedColors.error)
             .setTimestamp();
-        await owner?.send({ embeds: [bug] }).catch(() => {});
+        const sent = owner
+            ? await owner
+                  .send({ embeds: [bug] })
+                  .then(() => true)
+                  .catch(() => false)
+            : false;
+        if (!sent) return ctx.reply('Your report could not be delivered. Please try again later.');
         const thanks = new EmbedBuilder()
             .setTitle('Thanks for reporting this incident!')
             .setDescription(

@@ -1,11 +1,13 @@
 import { ApplicationCommandOptionType, Colors, EmbedBuilder, PermissionFlagsBits, WebhookClient } from 'discord.js';
 import type { Command } from '../../types';
 import { textOption } from '../../libs/context';
+import { config } from '../../libs/config';
+import { logError, withTimeout } from '../../libs/log';
 
 const command: Command = {
     name: 'suggest',
     description: 'Suggest a feature to the developers',
-    category: 'developer',
+    category: 'Developer',
     emoji: '❔',
     userPermissions: [PermissionFlagsBits.SendMessages],
     botPermissions: [PermissionFlagsBits.SendMessages],
@@ -20,7 +22,7 @@ const command: Command = {
     async execute(ctx) {
         const query = textOption(ctx, 'suggestion').trim();
         if (!query) return ctx.reply('Please specify a suggestion!');
-        const webhookUrl = process.env.SUGGEST_WEBHOOK_URL;
+        const webhookUrl = config.suggestWebhookUrl;
         if (!webhookUrl) return ctx.reply('Suggestions are not configured right now.');
         const embed = new EmbedBuilder()
             .setAuthor({ name: ctx.user.tag, iconURL: ctx.user.displayAvatarURL() })
@@ -30,11 +32,21 @@ const command: Command = {
             )
             .setColor(Colors.Blue)
             .setTimestamp();
-        await new WebhookClient({ url: webhookUrl }).send({
-            username: ctx.user.tag,
-            avatarURL: ctx.user.displayAvatarURL({ size: 1024 }),
-            embeds: [embed],
-        });
+        const webhook = new WebhookClient({ url: webhookUrl });
+        try {
+            await withTimeout(
+                webhook.send({
+                    username: ctx.user.tag,
+                    avatarURL: ctx.user.displayAvatarURL({ size: 1024 }),
+                    embeds: [embed],
+                }),
+            );
+        } catch (err) {
+            logError('suggest', err, { guild: ctx.guild.id, user: ctx.user.id });
+            return ctx.reply('Your suggestion could not be delivered. Please try again later.');
+        } finally {
+            webhook.destroy();
+        }
         const thanks = new EmbedBuilder()
             .setTitle(':white_check_mark: Thanks for your suggestion!')
             .setDescription(

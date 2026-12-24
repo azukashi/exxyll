@@ -5,7 +5,7 @@ import { resolveTarget } from '../../libs/context';
 const command: Command = {
     name: 'userinfo',
     description: 'Returns user information',
-    category: 'user',
+    category: 'User',
     aliases: ['user-info', 'userinf', 'profile'],
     emoji: '👤',
     userPermissions: [PermissionFlagsBits.SendMessages],

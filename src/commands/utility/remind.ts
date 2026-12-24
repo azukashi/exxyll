@@ -13,7 +13,7 @@ export function parseDuration(input: string): number | null {
 const command: Command = {
     name: 'remind',
     description: 'Reminds you about something after a set time',
-    category: 'utility',
+    category: 'Utility',
     aliases: ['remindme'],
     emoji: '⌛',
     userPermissions: [PermissionFlagsBits.SendMessages],

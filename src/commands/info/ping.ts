@@ -4,7 +4,7 @@ import type { Command } from '../../types';
 const command: Command = {
     name: 'ping',
     description: 'Returns websocket ping latency',
-    category: 'info',
+    category: 'Info',
     emoji: '📶',
     userPermissions: [PermissionFlagsBits.SendMessages],
     botPermissions: [PermissionFlagsBits.SendMessages],
