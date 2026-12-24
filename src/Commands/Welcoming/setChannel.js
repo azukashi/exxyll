@@ -16,20 +16,16 @@ module.exports = {
     run: async (client, message, args) => {
         const channel = message.mentions.channels.first();
         if (!channel) return message.reply({ content: 'Please mention a channel!' });
-
-        Schema.findOne({ Guild: message.guild.id }, async (err, data) => {
-            if (data) {
-                data.Channel = channel.id;
-                data.save();
-            } else {
-                new Schema({
-                    Guild: message.guild.id,
-                    Channel: channel.id,
-                }).save();
-            }
-            message.reply({
-                content: `${channel} has been set as welcome channel!`,
-            });
-        });
+        try {
+            await Schema.findOneAndUpdate(
+                { Guild: message.guild.id },
+                { Channel: channel.id },
+                { upsert: true, new: true },
+            );
+        } catch (err) {
+            console.log(err);
+            return message.reply({ content: 'I could not save that welcome channel. Try again later.' });
+        }
+        message.reply({ content: `${channel} has been set as welcome channel!` });
     },
 };
