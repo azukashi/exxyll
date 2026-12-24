@@ -21,8 +21,8 @@ module.exports = {
      */
     run: async (client, interaction, args) => {
         let [amount] = args;
-        amount = Number(amount, 10) || parseInt(amount);
-        if (amount <= 2 || amount > 100)
+        amount = parseInt(amount, 10);
+        if (amount < 2 || amount > 100)
             return interaction.followUp({
                 content: 'Please enter a number of message between 2 and 100',
                 ephemeral: true,
@@ -31,11 +31,11 @@ module.exports = {
             await interaction.deleteReply();
             await interaction.channel.bulkDelete(amount).then(async m => {
                 let embed = new MessageEmbed()
-                    .setColor('0x#00ffff')
+                    .setColor('#00FFFF')
                     .setDescription(`:white_check_mark: cleared **${m.size}**/**${amount}** messages!`);
 
                 interaction.followUp({ embeds: [embed] }).then(msg => {
-                    msg.delete({ setTimeout: 4000 });
+                    setTimeout(() => msg.delete().catch(() => {}), 4000);
                 });
             });
         } catch (e) {
