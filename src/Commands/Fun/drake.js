@@ -18,7 +18,10 @@ module.exports = {
         const user = split[0];
         const user2 = split[1];
         if (!user || !user2) return message.reply(`You need to specify two sentences separated with comma \`,\``);
-        const res = await fetch(`https://frenchnoodles.xyz/api/endpoints/drake/?text1=${user}&text2=${user2}`, {});
+        const res = await fetch(
+            `https://api.popcat.xyz/drake?text1=${encodeURIComponent(user)}&text2=${encodeURIComponent(user2)}`,
+            { timeout: 8000 },
+        );
         let image = await res.buffer();
         const drakememe = new MessageAttachment(image);
         message.channel.send({ files: [drakememe] });

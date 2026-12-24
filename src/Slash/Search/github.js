@@ -1,5 +1,5 @@
 const { Client, CommandInteraction, MessageEmbed } = require('discord.js');
-const fetch = require('node-fetch');
+const { fetchJson } = require('../../Utility/fetchJson');
 const moment = require('moment');
 
 module.exports = {
@@ -22,13 +22,12 @@ module.exports = {
      */
     run: async (client, interaction, args) => {
         const [username] = args;
-        fetch(`https://luminabot.xyz/api/json/github?username=${username}`)
-            .then(res => res.json())
+        fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}`)
             .then(body => {
                 const embed = new MessageEmbed()
-                    .setTitle(`${body.name}`)
-                    .setURL(body.url)
-                    .setThumbnail(body.avatar)
+                    .setTitle(`${body.name || body.login}`)
+                    .setURL(body.html_url)
+                    .setThumbnail(body.avatar_url)
                     .addFields(
                         { name: `Bio`, value: `${body.bio || 'None'}` },
                         { name: `Location`, value: `${body.location || 'None'}` },
@@ -45,7 +44,7 @@ module.exports = {
             })
             .catch(err => {
                 interaction.followUp({
-                    content: `User is not found!`,
+                    content: `GitHub user not found or the request failed.`,
                     ephemeral: true,
                 });
                 console.log(err);

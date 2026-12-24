@@ -21,13 +21,16 @@ module.exports = {
      */
     run: async (client, interaction, args) => {
         const [location] = args;
-        const site = `https://maps.google.com/?q=${location}`;
+        const site = `https://maps.google.com/?q=${encodeURIComponent(location)}`;
         try {
             const msg = await interaction.followUp({
                 content: '**Please wait...** This may take up to 10 seconds.',
             });
             msg.delete({ timeout: 5000 });
-            const { body } = await fetch(`https://image.thum.io/get/width/1920/crop/675/noanimate/${site}`);
+            const { body } = await fetch(
+                `https://image.thum.io/get/width/1920/crop/675/noanimate/${encodeURIComponent(site)}`,
+                { timeout: 15000 },
+            );
             let att = new MessageAttachment(body, `${location}.png`);
             return interaction.followUp({ files: [att] });
         } catch (err) {

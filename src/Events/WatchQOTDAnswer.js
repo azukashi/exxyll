@@ -11,7 +11,7 @@ client.on('messageCreate', message => {
             })
             .setTitle('Jawaban QOTD baru!')
             .setDescription(
-                `Kalo kata <@${message.author.id}> sih, katanya:\n> _"${message.content}"_.\n-${message.author.username}`
+                `Kalo kata <@${message.author.id}> sih, katanya:\n> _"${message.content}"_.\n-${message.author.username}`,
             )
             .setColor(`#DC50B3`)
             .setTimestamp();

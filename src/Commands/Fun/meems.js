@@ -1,5 +1,5 @@
 const { Client, Message, MessageEmbed } = require('discord.js');
-const fetch = require('node-fetch');
+const { fetchJson } = require('../../Utility/fetchJson');
 
 module.exports = {
     name: 'memes',
@@ -14,14 +14,13 @@ module.exports = {
      * @param {String[]} args
      */
     run: async (client, message, args) => {
-        const res = await fetch(`http://api.popcatdev.repl.co/meme`);
-        const meme = await res.json();
+        const meme = await fetchJson('https://api.popcat.xyz/meme');
         const embed = new MessageEmbed()
             .setTitle(meme.title)
-            .setURL(meme.url)
+            .setURL(meme.link)
             .setColor('RANDOM')
-            .setImage(meme.image)
-            .setFooter({ text: `👍 ${meme.upvotes} || 💬 ${meme.comments}` });
+            .setImage(meme.content.image)
+            .setFooter({ text: `r/${meme.subreddit}` });
 
         message.channel.send({ embeds: [embed] });
     },

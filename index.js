@@ -9,7 +9,6 @@ const client = new Client({
 });
 module.exports = client;
 
-// Append variables to client variable
 client.commands = new Collection();
 client.slashCommands = new Collection();
 client.aliases = new Collection();
@@ -18,26 +17,27 @@ client.categories = fs.readdirSync('./src/Commands');
 client.discordTogether = new DiscordTogether(client);
 client.config = process.env;
 client.prefix = async message => {
+    if (!message.guild) return process.env.PREFIX;
     try {
-        let custom;
-        const data = await prefixSchema.findOne({ Guild: message.guild.id }).catch(err => console.log(err));
-
-        if (data) {
-            custom = data.Prefix;
-        } else {
-            custom = process.env.PREFIX;
-        }
-        return custom;
-    } catch (err) {}
+        const data = await prefixSchema.findOne({ Guild: message.guild.id });
+        return data?.Prefix || process.env.PREFIX;
+    } catch (err) {
+        console.log(err);
+        return process.env.PREFIX;
+    }
 };
 
-// Initialize project
-require('./src/Handler')(client);
+const main = async () => {
+    const missing = ['TOKEN', 'MONGO', 'OWNERID', 'PREFIX'].filter(name => !process.env[name]);
+    if (missing.length) throw new Error(`Missing required environment variables: ${missing.join(', ')}`);
 
-// Initialize levelling function
-require('./src/Utility/Levelling');
+    await require('./src/Handler/Mongoose')();
+    require('./src/Utility/Levelling');
+    await require('./src/Handler')(client);
+    await client.login(process.env.TOKEN);
+};
 
-// Connect to database
-require('./src/Handler/Mongoose');
-
-client.login(process.env.TOKEN);
+main().catch(err => {
+    console.error(err);
+    process.exit(1);
+});

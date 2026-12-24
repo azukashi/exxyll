@@ -27,7 +27,10 @@ module.exports = {
      */
     run: async (client, interaction, args) => {
         const [text_1, text_2] = args;
-        const res = await fetch(`https://api.popcatdev.repl.co/pooh?text1=${text_1}&text2=${text_2}`, {});
+        const res = await fetch(
+            `https://api.popcat.xyz/pooh?text1=${encodeURIComponent(text_1)}&text2=${encodeURIComponent(text_2)}`,
+            { timeout: 8000 },
+        );
         let Image = await res.buffer();
         const poohmeme = new MessageAttachment(Image);
         interaction.followUp({ files: [poohmeme] });

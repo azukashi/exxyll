@@ -19,7 +19,10 @@ module.exports = {
         const user2 = split[1];
         if (!user || !user2) return message.reply(`You need to specify two sentences separated with comma \`,\``);
         try {
-            const res = await fetch(`https://api.popcatdev.repl.co/pooh?text1=${user}&text2=${user2}`, {});
+            const res = await fetch(
+                `https://api.popcat.xyz/pooh?text1=${encodeURIComponent(user)}&text2=${encodeURIComponent(user2)}`,
+                { timeout: 8000 },
+            );
             let Image = await res.buffer();
             const poohmeme = new MessageAttachment(Image);
             message.channel.send({ files: [poohmeme] });

@@ -21,26 +21,27 @@ module.exports = {
      * @param {String[]} args
      */
     run: async (client, interaction, args) => {
-        const [channel] = args;
-        const checkChannel = client.channels.cache.get(channel);
-        if (!checkChannel.type == 'GUILD_TEXT')
+        const [channelId] = args;
+        const channel = client.channels.cache.get(channelId);
+        if (!channel || channel.type !== 'GUILD_TEXT') {
             return interaction.followUp({
-                content: `Invalid channel. Please select a text channel!`,
+                content: 'Invalid channel. Please select a text channel!',
                 ephemeral: true,
             });
-        Schema.findOne({ Guild: interaction.guild.id }, async (err, data) => {
-            if (data) {
-                data.Channel = channel.id;
-                data.save();
-            } else {
-                new Schema({
-                    Guild: interaction.guild.id,
-                    Channel: channel.id,
-                }).save();
-            }
-            interaction.followUp({
-                content: `<#${channel}> has been set as welcome channel!`,
+        }
+        try {
+            await Schema.findOneAndUpdate(
+                { Guild: interaction.guild.id },
+                { Channel: channel.id },
+                { upsert: true, new: true },
+            );
+        } catch (err) {
+            console.log(err);
+            return interaction.followUp({
+                content: 'I could not save that welcome channel. Try again later.',
+                ephemeral: true,
             });
-        });
+        }
+        interaction.followUp({ content: `<#${channel.id}> has been set as welcome channel!` });
     },
 };
