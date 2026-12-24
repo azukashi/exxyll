@@ -2,9 +2,10 @@ import { EmbedBuilder, Events } from 'discord.js';
 import type { ExxyllClient } from '../types';
 import { Prefix } from '../models/Prefix';
 import { embedColors } from '../libs/embed';
+import { config } from '../libs/config';
 
 export const register = (client: ExxyllClient): void => {
-    const logChannelId = process.env.LOG_CHANNEL_ID || '1337959995542863903';
+    const logChannelId = config.logChannelId;
 
     client.on(Events.GuildDelete, async guild => {
         const data = await Prefix.findOne({ Guild: guild.id })

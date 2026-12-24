@@ -1,6 +1,7 @@
 import { PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
 import Prefix from '../../models/Prefix';
+import { config } from '../../libs/config';
 
 const command: Command = {
     name: 'reset-prefix',
@@ -17,7 +18,7 @@ const command: Command = {
             console.log(err);
             return ctx.reply('I could not reset the prefix. Try again later.');
         }
-        return ctx.send(`The prefix has been reset to **${process.env.PREFIX ?? '!'}**`);
+        return ctx.send(`The prefix has been reset to **${config.prefix}**`);
     },
 };
 

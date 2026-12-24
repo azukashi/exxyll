@@ -4,7 +4,7 @@ import type { Command } from '../../types';
 const command: Command = {
     name: 'invite',
     description: 'Invite me to your server',
-    category: 'info',
+    category: 'Info',
     emoji: '➕',
     userPermissions: [PermissionFlagsBits.SendMessages],
     botPermissions: [PermissionFlagsBits.SendMessages],

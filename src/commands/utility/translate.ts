@@ -5,7 +5,7 @@ import type { Command } from '../../types';
 const command: Command = {
     name: 'translate',
     description: 'Translate a text',
-    category: 'utility',
+    category: 'Utility',
     emoji: '🌐',
     userPermissions: [PermissionFlagsBits.SendMessages],
     botPermissions: [PermissionFlagsBits.SendMessages],

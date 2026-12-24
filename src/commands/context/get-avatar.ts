@@ -4,7 +4,7 @@ import type { Command } from '../../types';
 const command: Command = {
     name: 'Avatar',
     description: "Show the target user's avatar",
-    category: 'context',
+    category: 'Context',
     slash: true,
     prefix: false,
     contextMenu: 'USER',

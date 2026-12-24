@@ -5,7 +5,7 @@ import { embedColors } from '../../libs/embed';
 const command: Command = {
     name: 'uptime',
     description: "Returns information about Exxyll's uptime",
-    category: 'info',
+    category: 'Info',
     emoji: '🕘',
     userPermissions: [PermissionFlagsBits.SendMessages],
     botPermissions: [PermissionFlagsBits.SendMessages],
