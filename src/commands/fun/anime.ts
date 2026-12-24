@@ -3,7 +3,7 @@ import type { Command } from '../../types';
 import { fetchJson } from '../../libs/http';
 import { textOption } from '../../libs/context';
 
-interface JikanAnime {
+interface TenraiAnime {
     data?: {
         title: string;
         url: string;
@@ -37,7 +37,7 @@ const command: Command = {
         const query = textOption(ctx, 'title');
         if (!query) return ctx.reply('Please specify a title to search!');
         try {
-            const body = await fetchJson<JikanAnime>('https://api.jikan.moe/v4/anime', { q: query, limit: 1 });
+            const body = await fetchJson<TenraiAnime>('https://api.tenrai.org/v1/anime', { q: query, limit: 1 });
             const anime = body.data?.[0];
             if (!anime) throw new Error('No results found');
             const releaseDate = anime.aired?.from

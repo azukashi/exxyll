@@ -534,7 +534,7 @@ describe('fun and utility', () => {
     test('hug fetches an image for another user and refuses self-hugs', async () => {
         globalThis.fetch = mock(async () => ({
             ok: true,
-            json: async () => ({ url: 'https://example.com/hug.gif' }),
+            json: async () => ({ results: [{ url: 'https://example.com/hug.gif' }] }),
         })) as unknown as typeof fetch;
         const { ctx, sent } = makeCtx({ options: { user: 'friend-1' } });
         await hug.execute(ctx);

@@ -23,12 +23,14 @@ const command: Command = {
         if (user.id === ctx.user.id) return ctx.reply(`No, U can't kiss yourself.`);
         if (user.id === ctx.client.user?.id) return ctx.reply(`No, U can't kiss me.`);
         if (user.bot) return ctx.reply(`No, U can't kiss bots.`);
-        const response = await fetch('https://api.waifu.pics/sfw/kiss', { signal: AbortSignal.timeout(8000) });
+        const response = await fetch('https://nekos.best/api/v2/kiss', { signal: AbortSignal.timeout(8000) });
         if (!response.ok) return ctx.reply('The image request failed. Try again later.');
-        const body = (await response.json()) as { url: string };
+        const body = (await response.json()) as { results?: { url: string }[] };
+        const image = body.results?.[0]?.url;
+        if (!image) return ctx.reply('The image request failed. Try again later.');
         const embed = new EmbedBuilder()
             .setTitle(`${ctx.user.username} Kissed ${user.username}`)
-            .setImage(body.url)
+            .setImage(image)
             .setColor('#FFC0CB')
             .setFooter({ text: ctx.user.tag, iconURL: ctx.user.displayAvatarURL() })
             .setTimestamp();
