@@ -23,6 +23,7 @@ module.exports = {
                 { Prefix: prefix },
                 { upsert: true, new: true },
             );
+            client.prefixCache?.delete(message.guild.id);
         } catch (err) {
             console.log(err);
             return message.reply('I could not save that prefix. Try again later.');

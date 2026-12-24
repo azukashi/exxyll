@@ -33,7 +33,7 @@ module.exports = {
                 new MessageEmbed()
                     .setTitle(answer.word)
                     .setURL(answer.permalink)
-                    .setColor('RANDOM')
+                    .setColor('#5865F2')
                     .addFields(
                         { name: 'DEFINITION', value: trim(answer.definition) },
                         { name: 'EXAMPLE', value: trim(answer.example) },
