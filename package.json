@@ -23,7 +23,7 @@
         "anilist-node": "1.14.1",
         "axios": "1.22.0",
         "canvacord": "5.4.10",
-        "chalk": "4.1.2",
+        "chalk": "6.0.1",
         "discord-together": "1.4.2",
         "discord-xp": "1.1.16",
         "discord.js": "13.17.1",
