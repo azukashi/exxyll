@@ -1,5 +1,6 @@
 require('dotenv').config();
 const { Client, Message, MessageEmbed } = require('discord.js');
+const { isOwner } = require('../../Utility/permissions');
 
 module.exports = {
     name: 'restart',
@@ -14,7 +15,7 @@ module.exports = {
      * @param {String[]} args
      */
     run: async (client, message, args) => {
-        if (!message.author.id === process.env.OWNERID) return;
+        if (!isOwner(message.author.id, process.env.OWNERID)) return;
         await message.channel.send({
             embeds: [
                 new MessageEmbed()

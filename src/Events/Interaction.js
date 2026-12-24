@@ -1,41 +1,34 @@
 const client = require('../../index');
+const { hasPermissions } = require('../Utility/permissions');
 
 client.on('interactionCreate', async interaction => {
-    /**
-     * @param { Client } client
-     * @param { CommandInteraction } interaction
-     */
-    if (interaction.isCommand()) {
-        await interaction.deferReply().catch(() => {});
+    if (!interaction.isCommand() && !interaction.isContextMenu()) return;
 
-        const cmd = client.slashCommands.get(interaction.commandName);
-        if (!cmd) return interaction.followUp({ content: 'An error has occured!' });
+    const command = client.slashCommands.get(interaction.commandName);
+    if (!command) {
+        return interaction.reply({ content: 'That command is not available.', ephemeral: true });
+    }
 
-        const args = [];
-        interaction.options.data.map(x => {
-            args.push(x.value);
+    if (!hasPermissions(interaction.member, command.userperm)) {
+        return interaction.reply({
+            content: `You need \`${command.userperm || 'SEND_MESSAGES'}\` permission.`,
+            ephemeral: true,
         });
-
-        cmd.run(client, interaction, args);
-
-        // Permission Handling
-        const userperm = interaction.member.permissions.has(cmd.userperm);
-        const botperm = interaction.guild.me.permissions.has(cmd.botperm);
-        if (!userperm)
-            return interaction.followUp({
-                content: `You need \`${cmd.userperm || []}\` Permissions`,
-            });
-        if (!botperm)
-            return interaction.followUp({
-                content: `I need \`${cmd.botperm || []}\` Permissions`,
-            });
-        interaction.member = interaction.guild.members.cache.get(interaction.user.id);
+    }
+    if (!hasPermissions(interaction.guild?.me, command.botperm)) {
+        return interaction.reply({
+            content: `I need \`${command.botperm || 'SEND_MESSAGES'}\` permission.`,
+            ephemeral: true,
+        });
     }
 
-    // Context Menu Handling
+    await interaction.deferReply();
+
     if (interaction.isContextMenu()) {
-        await interaction.deferReply({ ephemeral: false });
-        const command = client.slashCommands.get(interaction.commandName);
-        if (command) command.run(client, interaction);
+        await command.run(client, interaction);
+        return;
     }
+
+    const args = interaction.options.data.map(option => option.value);
+    await command.run(client, interaction, args);
 });
