@@ -4,7 +4,15 @@ const prefixSchema = require('./src/Models/Prefix');
 require('dotenv').config();
 
 const client = new Client({
-    intents: 32767,
+    intents: [
+        'GUILDS',
+        'GUILD_MEMBERS',
+        'GUILD_MESSAGES',
+        'GUILD_MESSAGE_REACTIONS',
+        'GUILD_VOICE_STATES',
+        'GUILD_PRESENCES',
+        'DIRECT_MESSAGES',
+    ],
 });
 module.exports = client;
 
@@ -13,11 +21,16 @@ client.slashCommands = new Collection();
 client.aliases = new Collection();
 client.discordTogether = new DiscordTogether(client);
 client.config = process.env;
+client.prefixCache = new Map();
 client.prefix = async message => {
     if (!message.guild) return process.env.PREFIX;
+    const cached = client.prefixCache.get(message.guild.id);
+    if (cached && cached.expiresAt > Date.now()) return cached.prefix;
     try {
         const data = await prefixSchema.findOne({ Guild: message.guild.id });
-        return data?.Prefix || process.env.PREFIX;
+        const prefix = data?.Prefix || process.env.PREFIX;
+        client.prefixCache.set(message.guild.id, { prefix, expiresAt: Date.now() + 60000 });
+        return prefix;
     } catch (err) {
         console.log(err);
         return process.env.PREFIX;
