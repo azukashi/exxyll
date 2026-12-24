@@ -44,7 +44,7 @@ module.exports = {
         } catch (err) {
             console.log(err);
             interaction.followUp({
-                content: `Uh oh! Something unexcepted. Maybe you want to check the usage? is that right?`,
+                content: `Uh oh! Something unexpected happened. Check the usage and try again.`,
                 ephemeral: true,
             });
         }
