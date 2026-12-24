@@ -3,20 +3,21 @@ import { exec } from 'node:child_process';
 import { promisify } from 'node:util';
 import type { Command } from '../../types';
 import { isOwner } from '../../libs/permissions';
+import { config } from '../../libs/config';
 
 const run = promisify(exec);
 
 const command: Command = {
     name: 'terminal',
     description: 'Execute a terminal command',
-    category: 'owner',
+    category: 'Owner',
     aliases: ['sh', 'bash', 'zsh'],
     userPermissions: [PermissionFlagsBits.SendMessages],
     botPermissions: [PermissionFlagsBits.SendMessages],
     slash: false,
     prefix: true,
     async execute(ctx) {
-        if (!isOwner(ctx.user.id, process.env.OWNERID)) return;
+        if (!isOwner(ctx.user.id, config.ownerId)) return;
         const commandText = ctx.args.join(' ');
         if (!commandText) return ctx.reply('Please specify a command to execute!');
         try {

@@ -25,7 +25,7 @@ const command: Command = {
             ctx.message?.mentions.users.first() ??
             (typeof targetId === 'string' || ctx.args[0]
                 ? await ctx.client.users
-                      .fetch(typeof targetId === 'string' ? targetId : ctx.args[0].replace(/[<@!>]/g, ''))
+                      .fetch(typeof targetId === 'string' ? targetId : (ctx.args[0] ?? '').replace(/[<@!>]/g, ''))
                       .catch(() => null)
                 : ctx.user);
         if (!user) return ctx.reply('I could not find that user.');

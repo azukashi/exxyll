@@ -4,7 +4,7 @@ import type { Command } from '../../types';
 const command: Command = {
     name: 'Echo',
     description: 'Echo the target message content',
-    category: 'context',
+    category: 'Context',
     slash: true,
     prefix: false,
     contextMenu: 'MESSAGE',

@@ -8,6 +8,7 @@ import {
     type StringSelectMenuInteraction,
 } from 'discord.js';
 import type { Command } from '../../types';
+import { config } from '../../libs/config';
 import { isOwner } from '../../libs/permissions';
 import { embedColors } from '../../libs/embed';
 
@@ -30,13 +31,13 @@ const emojis: Record<string, string> = {
 const command: Command = {
     name: 'help',
     description: 'Show the help menu',
-    category: 'info',
+    category: 'Info',
     aliases: ['h'],
     emoji: '❓',
     userPermissions: [PermissionFlagsBits.SendMessages],
     botPermissions: [PermissionFlagsBits.SendMessages],
     async execute(ctx) {
-        const owner = isOwner(ctx.user.id, process.env.OWNERID);
+        const owner = isOwner(ctx.user.id, config.ownerId);
         const byCategory = new Map<string, Command[]>();
         for (const cmd of ctx.client.commands.values()) {
             const category = cmd.category.toLowerCase();

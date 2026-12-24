@@ -1,18 +1,11 @@
 import { Events } from 'discord.js';
 import type { ExxyllClient } from '../types';
-
-const channel = (env: string, fallback: string): string => process.env[env] || fallback;
+import { config } from '../libs/config';
 
 export const register = (client: ExxyllClient): void => {
-    const flagChannels = new Set([
-        channel('CONTENT_CHANNEL_ID', '1335336518981521459'),
-        channel('LIVE_CHANNEL_ID', '1335336608592822302'),
-    ]);
-    const sparkleChannels = new Set([
-        channel('INTRODUCTION_CHANNEL_ID', '1335474976391827460'),
-        channel('JOIN_CHANNEL_ID', '1335332947514888299'),
-    ]);
-    const leaveChannel = channel('LEAVE_CHANNEL_ID', '1337408113359458405');
+    const flagChannels = new Set([config.reactions.contentChannelId, config.reactions.liveChannelId]);
+    const sparkleChannels = new Set([config.reactions.introductionChannelId, config.reactions.joinChannelId]);
+    const leaveChannel = config.reactions.leaveChannelId;
 
     client.on(Events.MessageCreate, async message => {
         try {

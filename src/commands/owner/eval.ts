@@ -2,19 +2,20 @@ import { AttachmentBuilder, EmbedBuilder, PermissionFlagsBits } from 'discord.js
 import { inspect } from 'node:util';
 import type { Command } from '../../types';
 import { isOwner } from '../../libs/permissions';
+import { config } from '../../libs/config';
 import { embedColors } from '../../libs/embed';
 
 const command: Command = {
     name: 'eval',
     description: 'Evaluate given code',
-    category: 'owner',
+    category: 'Owner',
     aliases: ['evaluate'],
     userPermissions: [PermissionFlagsBits.SendMessages],
     botPermissions: [PermissionFlagsBits.SendMessages],
     slash: false,
     prefix: true,
     async execute(ctx) {
-        if (!isOwner(ctx.user.id, process.env.OWNERID)) return;
+        if (!isOwner(ctx.user.id, config.ownerId)) return;
         const code = ctx.args.join(' ');
         if (!code) return ctx.reply('Please provide some code to evaluate!');
         const { client, guild, channel, user, member, message } = ctx;

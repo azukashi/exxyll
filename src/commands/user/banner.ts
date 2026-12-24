@@ -5,7 +5,7 @@ import { resolveTarget } from '../../libs/context';
 const command: Command = {
     name: 'banner',
     description: 'Get and see a user banner',
-    category: 'user',
+    category: 'User',
     emoji: '🖼️',
     userPermissions: [PermissionFlagsBits.SendMessages],
     botPermissions: [PermissionFlagsBits.SendMessages],
