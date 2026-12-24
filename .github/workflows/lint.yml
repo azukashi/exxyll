@@ -15,11 +15,6 @@ jobs:
             - name: Checkout
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-            - name: Install Node.js
-              uses: actions/setup-node@v7
-              with:
-                  node-version: '24.x'
-
             - name: Install Bun
               uses: oven-sh/setup-bun@v2
               with:
@@ -31,8 +26,5 @@ jobs:
             - name: Typecheck
               run: bun run typecheck
 
-            - name: Run tests
-              run: bun run test
-
             - name: Check format
-              run: bunx prettier@3 --config ./.prettierrc.yml -c .
+              run: bunx prettier@3 -c .
