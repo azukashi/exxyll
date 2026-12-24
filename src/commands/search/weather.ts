@@ -1,26 +1,25 @@
 import { ApplicationCommandOptionType, EmbedBuilder, PermissionFlagsBits, type ColorResolvable } from 'discord.js';
 import type { Command } from '../../types';
 import { textOption } from '../../libs/context';
+import { fetchJson } from '../../libs/http';
 
-interface WeatherResult {
-    current: {
-        observationpoint: string;
-        skytext: string;
-        imageUrl: string;
-        temperature: string;
-        winddisplay: string;
-        feelslike: string;
+interface WttrResponse {
+    current_condition?: {
+        FeelsLikeC: string;
         humidity: string;
-    };
-    location: { timezone: string };
+        observation_time: string;
+        temp_C: string;
+        weatherDesc: { value: string }[];
+        weatherIconUrl: { value: string }[];
+        winddir16Point: string;
+        windspeedKmph: string;
+    }[];
+    nearest_area?: {
+        areaName: { value: string }[];
+        country: { value: string }[];
+        region: { value: string }[];
+    }[];
 }
-
-const weather = require('weather-js') as {
-    find(
-        options: { search: string; degreeType: string },
-        callback: (error: unknown, result: WeatherResult[] | undefined) => void,
-    ): void;
-};
 
 const command: Command = {
     name: 'weather',
@@ -44,29 +43,34 @@ const command: Command = {
             const embed = new EmbedBuilder().setTitle('Error usage').setDescription('Usage: weather <place>');
             return ctx.send({ embeds: [embed] });
         }
-        const result = await new Promise<WeatherResult[] | undefined>(resolve => {
-            weather.find({ search: location, degreeType: 'C' }, (_error, found) => resolve(found));
-        });
-        if (!result?.length) {
+        const result = await fetchJson<WttrResponse>(`https://wttr.in/${encodeURIComponent(location)}`, {
+            format: 'j1',
+        }).catch(() => undefined);
+        const current = result?.current_condition?.[0];
+        const area = result?.nearest_area?.[0];
+        if (!current || !area) {
             const embed = new EmbedBuilder().setTitle('404').setDescription('Could not find this country');
             return ctx.send({ embeds: [embed] });
         }
-        const { current, location: place } = result[0];
+        const place = [area.areaName[0]?.value, area.region[0]?.value, area.country[0]?.value]
+            .filter(Boolean)
+            .join(', ');
         const roleColor = ctx.guild.members.me?.displayHexColor;
         const embed = new EmbedBuilder()
-            .setTitle(`Weather information for ${current.observationpoint}`)
-            .setDescription(`**${current.skytext}**`)
-            .setThumbnail(current.imageUrl)
+            .setTitle(`Weather information for ${place}`)
+            .setDescription(`**${current.weatherDesc[0]?.value ?? 'Unknown'}**`)
             .setColor((!roleColor || roleColor === '#000000' ? '#ffffff' : roleColor) as ColorResolvable)
             .addFields(
-                { name: 'Timezone', value: `UTC${place.timezone}`, inline: true },
+                { name: 'Observed', value: `${current.observation_time} UTC`, inline: true },
                 { name: 'Degree Type', value: 'Celsius', inline: true },
-                { name: 'Temperature', value: `${current.temperature}°`, inline: true },
-                { name: 'Wind', value: current.winddisplay, inline: true },
-                { name: 'Feels like', value: `${current.feelslike}°`, inline: true },
+                { name: 'Temperature', value: `${current.temp_C}°`, inline: true },
+                { name: 'Wind', value: `${current.windspeedKmph} km/h ${current.winddir16Point}`, inline: true },
+                { name: 'Feels like', value: `${current.FeelsLikeC}°`, inline: true },
                 { name: 'Humidity', value: `${current.humidity}%`, inline: true },
             )
             .setFooter({ text: ctx.user.tag, iconURL: ctx.user.displayAvatarURL() });
+        const icon = current.weatherIconUrl[0]?.value;
+        if (icon) embed.setThumbnail(icon);
         return ctx.send({ embeds: [embed] });
     },
 };

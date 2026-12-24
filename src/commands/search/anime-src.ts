@@ -11,8 +11,20 @@ interface AniListAnime {
     coverImage: { large: string };
 }
 
-const AniList = require('anilist-node') as new () => {
-    media: { anime(id: number): Promise<AniListAnime> };
+const fetchAnime = async (id: number): Promise<AniListAnime> => {
+    const response = await fetch('https://graphql.anilist.co', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            query: 'query ($id: Int) { Media(id: $id, type: ANIME) { title { romaji } episodes format status coverImage { large } } }',
+            variables: { id },
+        }),
+        signal: AbortSignal.timeout(8000),
+    });
+    if (!response.ok) throw new Error(`AniList request failed with status ${response.status}`);
+    const body = (await response.json()) as { data?: { Media?: AniListAnime } };
+    if (!body.data?.Media) throw new Error('AniList returned no media');
+    return body.data.Media;
 };
 
 interface TraceMoeResult {
@@ -42,7 +54,7 @@ const command: Command = {
             });
             const match = body.result?.[0];
             if (!match) throw new Error('No results found');
-            const data = await new AniList().media.anime(match.anilist);
+            const data = await fetchAnime(match.anilist);
             const embed = new EmbedBuilder()
                 .setTitle('Got it!')
                 .addFields(
