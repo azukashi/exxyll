@@ -15,6 +15,7 @@ const schema = new Schema<LevelDocument>({
 });
 
 schema.index({ userId: 1, guildId: 1 }, { unique: true });
+schema.index({ guildId: 1, xp: -1 });
 
 export const Level: Model<LevelDocument> =
     (models.level as Model<LevelDocument>) || model<LevelDocument>('level', schema);
