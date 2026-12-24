@@ -1,45 +1,46 @@
 {
     "name": "exxyll",
     "version": "2.3.0",
-    "main": "index.js",
+    "main": "src/index.ts",
     "scripts": {
-        "start": "node index.js",
-        "prod:start": "pm2 start ecosystem.config.js",
-        "dev": "nodemon index.js",
-        "shard": "node src/Scripts/shard.js",
-        "test": "node --test",
+        "start": "bun src/index.ts",
+        "dev": "bun --watch src/index.ts",
+        "shard": "bun src/scripts/shard.ts",
+        "typecheck": "tsc --noEmit",
+        "test": "bun test",
         "lint": "prettier -c .",
         "format": "prettier -w .",
         "setup-env": "./src/Scripts/env_setup.sh"
     },
     "packageManager": "bun@1.5.0",
     "engines": {
-        "node": "24.x"
+        "bun": ">=1.5.0"
     },
-    "author": "Falcxxdev <me@falcxxdev.cyou>",
+    "author": "Azukashiic",
     "license": "MIT",
     "dependencies": {
         "@iamtraction/google-translate": "3.0.0",
         "anilist-node": "1.14.1",
-        "axios": "1.23.0",
         "canvacord": "6.0.4",
         "chalk": "6.0.1",
-        "discord-together": "1.4.2",
-        "discord-xp": "1.1.16",
-        "discord.js": "13.17.1",
-        "dotenv": "16.6.1",
-        "glob": "8.1.0",
-        "moment": "2.31.0",
+        "discord.js": "14.29.0",
         "mongoose": "6.13.15",
-        "ms": "2.1.3",
-        "node-fetch": "2.7.0",
-        "pretty-ms": "7.0.1",
         "snakecord": "1.0.9",
         "sourcebin": "4.3.6",
         "weather-js": "2.0.0",
         "ytsr": "3.8.4"
     },
     "devDependencies": {
-        "nodemon": "3.1.14"
+        "@types/bun": "1.5.0",
+        "@types/node": "24.19.5",
+        "typescript": "5.9.3"
+    },
+    "prettier": {
+        "arrowParens": "avoid",
+        "bracketSpacing": true,
+        "endOfLine": "lf",
+        "printWidth": 120,
+        "singleQuote": true,
+        "tabWidth": 4
     }
 }

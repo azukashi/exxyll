@@ -64,3 +64,5 @@ jspm_packages/
 
 # Editor things
 .vscode/
+# TypeScript build output
+dist/
