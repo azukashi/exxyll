@@ -1,11 +1,10 @@
 import { Client, Collection, GatewayIntentBits, Partials } from 'discord.js';
 import mongoose from 'mongoose';
 import chalk from 'chalk';
-import 'dotenv/config';
 import type { Command, ExxyllClient } from './types';
 import Prefix from './models/Prefix';
 import { loadCommands, registerCommandHandlers, registerSlashCommands } from './handler';
-import { restoreReminders } from './utils/reminders';
+import { restoreReminders } from './libs/reminders';
 import { register as registerWelcomer } from './events/welcomer';
 import { register as registerReady } from './events/ready';
 import { register as registerReactions } from './events/reactions';
@@ -52,7 +51,7 @@ async function main(): Promise<void> {
     await mongoose.connect(process.env.MONGO!);
     console.log(`${chalk.grey.bold('[INFO]  ')}${chalk.green.bold('Connected to the database!')}`);
 
-    loadCommands(client);
+    await loadCommands(client);
     registerCommandHandlers(client);
     registerWelcomer(client);
     registerReady(client);

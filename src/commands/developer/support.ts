@@ -13,7 +13,7 @@ const command: Command = {
         const embed = new EmbedBuilder()
             .setTitle('Support the Developer!')
             .setDescription(
-                'Support or donate to the developers to help keep this project alive!\n\n[Buy me a Coffee](https://ko-fi.com/gifaldyazkaa)',
+                'Support or donate to the developers to help keep this project alive!\n\n[Buy me a Coffee](https://ko-fi.com/azukashiic)',
             )
             .setFooter({ text: ctx.user.tag })
             .setColor(Colors.Blue)

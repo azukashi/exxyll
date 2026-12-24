@@ -1,17 +1,16 @@
 {
     "compilerOptions": {
-        "target": "ES2022",
-        "module": "CommonJS",
-        "moduleResolution": "node",
-        "lib": ["ES2022"],
-        "outDir": "dist",
-        "rootDir": ".",
+        "target": "ESNext",
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "lib": ["ESNext"],
         "strict": true,
         "esModuleInterop": true,
         "skipLibCheck": true,
         "forceConsistentCasingInFileNames": true,
         "resolveJsonModule": true,
-        "types": ["node"]
+        "noEmit": true,
+        "types": ["bun", "node"]
     },
     "include": ["src/**/*.ts", "test/**/*.ts"]
 }
