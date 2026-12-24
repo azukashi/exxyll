@@ -20,7 +20,7 @@ module.exports = {
             .addField(`Working on`, `Bot Development, Website Development, Feature Development`)
             .addField(
                 `Social Media`,
-                `[Website](https://hoshiro.space) | [GitHub](https://github.com/azukashi) | [Twitter](https://twitter.com/azukashiic)`
+                `[Website](https://hoshiro.space) | [GitHub](https://github.com/azukashi) | [Twitter](https://twitter.com/azukashiic)`,
             )
             // .addField(`Buy me a Coffee`, `[Buy me a Coffee Here](https://buymeacoffee.com/gifaldyazkaa)`)
             .setColor('PURPLE');

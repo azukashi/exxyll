@@ -11,7 +11,7 @@ client.on('messageCreate', message => {
             })
             .setTitle('New QOTD!')
             .setDescription(
-                `Cek <#${qotdChannel}> sekarang dan jawab pendapat kalian disini yaa! **Untuk menjawab, silahkan reply ke pesan ini dan pastikan mention menyala @ON**.\n> QOTD ini ditanyakan oleh <@${message.author.id}>.`
+                `Cek <#${qotdChannel}> sekarang dan jawab pendapat kalian disini yaa! **Untuk menjawab, silahkan reply ke pesan ini dan pastikan mention menyala @ON**.\n> QOTD ini ditanyakan oleh <@${message.author.id}>.`,
             )
             .setColor(`#DC50B3`)
             .setTimestamp();
