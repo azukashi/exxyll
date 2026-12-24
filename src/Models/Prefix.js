@@ -1,8 +1,8 @@
 const mongoose = require('mongoose');
 
-let Schema = new mongoose.Schema({
-    Guild: String,
-    Prefix: String,
+const Schema = new mongoose.Schema({
+    Guild: { type: String, required: true, unique: true },
+    Prefix: { type: String, required: true },
 });
 
 module.exports = mongoose.model('prefix', Schema);
