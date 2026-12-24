@@ -10,7 +10,8 @@
         "test": "bun test",
         "lint": "prettier -c .",
         "format": "prettier -w .",
-        "setup-env": "./src/Scripts/env_setup.sh"
+        "setup-env": "./src/Scripts/env_setup.sh",
+        "prod:start": "pm2 start ecosystem.config.js"
     },
     "packageManager": "bun@1.5.0",
     "engines": {
