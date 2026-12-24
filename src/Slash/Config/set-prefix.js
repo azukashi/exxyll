@@ -34,6 +34,7 @@ module.exports = {
                 { Prefix: prefix },
                 { upsert: true, new: true },
             );
+            client.prefixCache?.delete(interaction.guild.id);
         } catch (err) {
             console.log(err);
             return interaction.followUp({ content: 'I could not save that prefix. Try again later.', ephemeral: true });
