@@ -6,7 +6,7 @@ import { embedColors } from '../../libs/embed';
 const command: Command = {
     name: 'stats',
     description: 'Returns bot status',
-    category: 'info',
+    category: 'Info',
     aliases: ['bot-status', 'status'],
     emoji: '📊',
     userPermissions: [PermissionFlagsBits.SendMessages],

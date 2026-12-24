@@ -10,7 +10,8 @@
         "forceConsistentCasingInFileNames": true,
         "resolveJsonModule": true,
         "noEmit": true,
-        "types": ["bun", "node"]
+        "types": ["bun", "node"],
+        "noUncheckedIndexedAccess": true
     },
     "include": ["src/**/*.ts", "test/**/*.ts"]
 }

@@ -5,7 +5,7 @@ import { textOption } from '../../libs/context';
 const command: Command = {
     name: 'djs',
     description: 'Search for a class or property in the discord.js docs',
-    category: 'info',
+    category: 'Info',
     emoji: '<:djs:849590909943414806>',
     userPermissions: [PermissionFlagsBits.SendMessages],
     botPermissions: [PermissionFlagsBits.SendMessages],

@@ -1,11 +1,12 @@
 import { EmbedBuilder, Events } from 'discord.js';
 import type { ExxyllClient } from '../types';
+import { config } from '../libs/config';
 
 export const register = (client: ExxyllClient): void => {
-    const qotdChannelId = process.env.QOTD_CHANNEL_ID || '1341024533728989285';
-    const generalChannelId = process.env.GENERAL_CHANNEL_ID || '1335333906165137510';
-    const answerChannelId = process.env.QOTD_ANSWER_CHANNEL_ID || '1341033772228935681';
-    const roleId = process.env.QOTD_ROLE_ID || '1341021920715341885';
+    const qotdChannelId = config.qotd.channelId;
+    const generalChannelId = config.qotd.generalChannelId;
+    const answerChannelId = config.qotd.answerChannelId;
+    const roleId = config.qotd.roleId;
 
     client.on(Events.MessageCreate, async message => {
         try {

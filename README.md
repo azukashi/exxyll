@@ -70,14 +70,26 @@ cp .env.example .env
 
 Fill in `.env`:
 
-| Variable                 | Purpose                                                                    |
-| :----------------------- | :------------------------------------------------------------------------- |
-| `TOKEN`                  | Discord bot token                                                          |
-| `MONGO`                  | MongoDB connection string                                                  |
-| `OWNERID`                | Your Discord user ID. Owner commands check against this, keep it accurate. |
-| `PREFIX`                 | Default command prefix for guilds that have not set their own              |
-| `SUGGEST_WEBHOOK_URL`    | Optional. Webhook that receives `suggest` submissions.                     |
-| `RESTART_LOG_CHANNEL_ID` | Optional. Channel that receives restart notices.                           |
+| Variable                  | Purpose                                                                    |
+| :------------------------ | :------------------------------------------------------------------------- |
+| `TOKEN`                   | Discord bot token                                                          |
+| `MONGO`                   | MongoDB connection string                                                  |
+| `OWNERID`                 | Your Discord user ID. Owner commands check against this, keep it accurate. |
+| `PREFIX`                  | Default command prefix for guilds that have not set their own              |
+| `SUGGEST_WEBHOOK_URL`     | Optional. Webhook that receives `suggest` submissions.                     |
+| `RESTART_LOG_CHANNEL_ID`  | Optional. Channel that receives restart notices.                           |
+| `LOG_CHANNEL_ID`          | Optional. Channel that receives guild-leave log embeds.                    |
+| `QOTD_CHANNEL_ID`         | Optional. Channel where questions of the day are posted.                   |
+| `GENERAL_CHANNEL_ID`      | Optional. Channel QOTD announcements and answers are relayed through.      |
+| `QOTD_ANSWER_CHANNEL_ID`  | Optional. Channel that collects QOTD answers.                              |
+| `QOTD_ROLE_ID`            | Optional. Role mentioned in QOTD announcements.                            |
+| `CONTENT_CHANNEL_ID`      | Optional. Channel whose messages get flag reactions.                       |
+| `LIVE_CHANNEL_ID`         | Optional. Channel whose messages get flag reactions.                       |
+| `INTRODUCTION_CHANNEL_ID` | Optional. Channel whose bot messages get a sparkle reaction.               |
+| `JOIN_CHANNEL_ID`         | Optional. Channel whose bot messages get a sparkle reaction.               |
+| `LEAVE_CHANNEL_ID`        | Optional. Channel whose bot messages get a pleading-face reaction.         |
+
+The optional channel and role IDs fall back to the maintainer's server values when left empty; set them to your own server's IDs, or leave them empty to keep the defaults.
 
 Then start the bot:
 

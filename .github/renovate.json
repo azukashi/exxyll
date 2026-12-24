@@ -19,8 +19,8 @@
             "labels": ["dependencies", "breaking"]
         },
         {
-            "matchPackageNames": ["node"],
-            "allowedVersions": "24.x"
+            "matchPackageNames": ["bun"],
+            "allowedVersions": "1.5.x"
         }
     ]
 }

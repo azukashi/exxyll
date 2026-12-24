@@ -1,16 +1,17 @@
 import { EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
 import { embedColors } from '../../libs/embed';
+import { config } from '../../libs/config';
 
 const command: Command = {
     name: 'ownerinfo',
     description: 'Returns information about the Exxyll owner',
-    category: 'info',
+    category: 'Info',
     emoji: '👑',
     userPermissions: [PermissionFlagsBits.SendMessages],
     botPermissions: [PermissionFlagsBits.SendMessages],
     async execute(ctx) {
-        const ownerId = process.env.OWNERID ?? '788260234409672754';
+        const ownerId = config.ownerId;
         const owner = await ctx.client.users.fetch(ownerId).catch(() => null);
         if (!owner) return ctx.reply('Owner information is unavailable right now.');
         const embed = new EmbedBuilder()

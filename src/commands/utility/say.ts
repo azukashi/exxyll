@@ -5,7 +5,7 @@ import { textOption } from '../../libs/context';
 const command: Command = {
     name: 'say',
     description: 'Echo a text',
-    category: 'utility',
+    category: 'Utility',
     aliases: ['echo'],
     emoji: '💬',
     userPermissions: [PermissionFlagsBits.ManageMessages],
