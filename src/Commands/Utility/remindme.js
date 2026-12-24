@@ -19,10 +19,11 @@ module.exports = {
 
         if (!time) return message.reply({ content: 'Please set a time to reminder!' });
         if (!reminder) return message.reply({ content: 'Please state a reminder!' });
-        if (reminder.length > 200)
-            return message.reply({
-                content: 'Max Reminder Length Is 500 Characters',
-            });
+        if (reminder.length > 500) return message.reply({ content: 'Maximum reminder length is 500 characters.' });
+        const duration = ms(time);
+        if (!duration || duration < 1000 || duration > 7 * 24 * 60 * 60 * 1000) {
+            return message.reply({ content: 'Please set a duration between 1 second and 7 days, for example `10m`.' });
+        }
 
         const setreminderembed = new MessageEmbed()
             .setColor('BLUE')
@@ -46,6 +47,6 @@ module.exports = {
                 .setTimestamp();
 
             message.channel.send({ embeds: [alertembed] });
-        }, ms(time));
+        }, duration);
     },
 };
