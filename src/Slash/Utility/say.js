@@ -11,7 +11,7 @@ module.exports = {
             required: true,
         },
     ],
-    userperm: ['SEND_MESSAGES'],
+    userperm: ['MANAGE_MESSAGES'],
     botperm: ['SEND_MESSAGES'],
     /**
      * @param {Client} client
@@ -20,6 +20,6 @@ module.exports = {
      */
     run: async (client, interaction, args) => {
         const [text] = args;
-        interaction.followUp({ content: text });
+        interaction.followUp({ content: text, allowedMentions: { parse: [] } });
     },
 };

@@ -12,7 +12,7 @@ module.exports = {
             required: true,
         },
     ],
-    userPermission: ['MANAGE_GUILD'],
+    userPermissions: ['MANAGE_GUILD'],
     userperm: ['MANAGE_GUILD'],
     botperm: ['MANAGE_GUILD'],
     /**
@@ -21,30 +21,23 @@ module.exports = {
      * @param {String[]} args
      */
     run: async (client, interaction, args) => {
-        const [new_prefix] = args;
-
-        prefixSchema.findOne({ Guild: interaction.guild.id }, async (err, data) => {
-            if (err) return console.log(err);
-            if (data) {
-                prefixSchema.findOneAndDelete({ Guild: interaction.guild.id });
-                data = new prefixSchema({
-                    Guild: interaction.guild.id,
-                    Prefix: new_prefix,
-                });
-                data.save();
-                interaction.followUp({
-                    content: `Prefix has been updated to **${new_prefix}**`,
-                });
-            } else {
-                data = new prefixSchema({
-                    Guild: interaction.guild.id,
-                    Prefix: new_prefix,
-                });
-                data.save();
-                interaction.followUp({
-                    content: `Custom prefix in this server is now set to **${new_prefix}**`,
-                });
-            }
-        });
+        const [prefix] = args;
+        if (!prefix || prefix.length > 5 || /\s/.test(prefix)) {
+            return interaction.followUp({
+                content: 'Please specify a prefix of at most 5 characters, without spaces.',
+                ephemeral: true,
+            });
+        }
+        try {
+            await prefixSchema.findOneAndUpdate(
+                { Guild: interaction.guild.id },
+                { Prefix: prefix },
+                { upsert: true, new: true },
+            );
+        } catch (err) {
+            console.log(err);
+            return interaction.followUp({ content: 'I could not save that prefix. Try again later.', ephemeral: true });
+        }
+        interaction.followUp({ content: `Prefix has been updated to **${prefix}**` });
     },
 };

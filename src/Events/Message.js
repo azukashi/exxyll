@@ -1,33 +1,27 @@
 const client = require('../../index');
 const Levels = require('discord-xp');
+const { hasPermissions } = require('../Utility/permissions');
 
 client.on('messageCreate', async message => {
     const p = await client.prefix(message);
-    if (message.author.bot || !message.guild || !message.content.toLowerCase().startsWith(p)) return;
+    if (message.author.bot || !message.guild || !p || !message.content.toLowerCase().startsWith(p)) return;
 
-    const random = Math.floor(Math.random() * 34) + 1;
-    const hasLevelledUp = await Levels.appendXp(message.author.id, message.guild.id, random);
-    if (hasLevelledUp) {
-        // const user = await Levels.fetch(message.author.id, message.guild.id);
-        // message.channel.send(`Congratulation ${message.author}! You've been levelled up to level ${user.level}.`);
-    }
-
-    const [cmd, ...args] = message.content.slice(p.length).trim().split(' ');
+    const [cmd, ...args] = message.content.slice(p.length).trim().split(/ +/);
+    if (!cmd) return;
 
     let command = client.commands.get(cmd.toLowerCase());
-    if (!command) command = client.commands.get(client.aliases.get(cmd));
+    if (!command) command = client.commands.get(client.aliases.get(cmd.toLowerCase()));
     if (!command) return;
-    await command.run(client, message, args);
 
-    // Permission Handling
-    const userperm = message.member.permissions.has(command.userperm) || 'SEND_MESSAGES';
-    const botperm = message.guild.me.permissions.has(command.botperm) || 'SEND_MESSAGES';
-    if (!userperm)
-        return message.reply({
-            content: `You need \`${command.userperm || []}\` Permissions`,
-        });
-    if (!botperm)
-        return message.reply({
-            content: `I need \`${command.botperm || []}\` Permissions`,
-        });
+    if (!hasPermissions(message.member, command.userperm)) {
+        return message.reply({ content: `You need \`${command.userperm || 'SEND_MESSAGES'}\` permission.` });
+    }
+    if (!hasPermissions(message.guild.me, command.botperm)) {
+        return message.reply({ content: `I need \`${command.botperm || 'SEND_MESSAGES'}\` permission.` });
+    }
+
+    const random = Math.floor(Math.random() * 34) + 1;
+    await Levels.appendXp(message.author.id, message.guild.id, random);
+
+    await command.run(client, message, args);
 });

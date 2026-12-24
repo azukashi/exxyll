@@ -21,13 +21,12 @@ module.exports = {
      */
     run: async (client, interaction, args) => {
         let [query] = args;
-        query = encodeURIComponent(query);
-
         const {
             data: { list },
-        } = await axios.get(`https://api.urbandictionary.com/v0/define?term=${query}`);
+        } = await axios.get('https://api.urbandictionary.com/v0/define', { params: { term: query }, timeout: 8000 });
 
         const [answer] = list;
+        if (!answer) return interaction.followUp({ content: 'No definition found.', ephemeral: true });
 
         interaction.followUp({
             embeds: [

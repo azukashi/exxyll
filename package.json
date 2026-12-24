@@ -7,6 +7,7 @@
         "prod:start": "pm2 start ecosystem.config.js",
         "dev": "nodemon index.js",
         "shard": "node src/Scripts/shard.js",
+        "test": "node --test",
         "lint": "prettier -c .",
         "format": "prettier -w .",
         "setup-env": "./src/Scripts/env_setup.sh"

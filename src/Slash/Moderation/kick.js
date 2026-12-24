@@ -1,4 +1,5 @@
 const { Client, CommandInteraction, MessageEmbed } = require('discord.js');
+const { canModerate } = require('../../Utility/permissions');
 
 module.exports = {
     name: 'kick',
@@ -28,9 +29,9 @@ module.exports = {
         const [member, reason] = args;
         const memberFixed = await client.guilds.cache.get(interaction.guild.id).members.fetch(member);
 
-        if (interaction.member.roles.highest <= memberFixed.roles.highest.position)
+        if (!canModerate(interaction.member, memberFixed))
             return interaction.followUp({
-                content: "You can't punish because u either have the same role or your role is lower.",
+                content: 'You cannot kick a member with an equal or higher role.',
                 ephemeral: true,
             });
 
@@ -40,19 +41,22 @@ module.exports = {
             .setTitle(`Successfully kicked ${memberFixed.user.username} from this server!`)
             .setThumbnail(memberPfp)
             .addFields(
-                { name: 'Kicked user', value: memberFixed },
+                { name: 'Kicked user', value: `<@${memberFixed.id}>` },
                 { name: 'Moderator', value: `<@${interaction.user.id}>` },
                 { name: 'Reason', value: reasonFixed },
             )
             .setColor('RED')
             .setTimestamp();
 
-        await memberFixed.kick({ reason }).catch(err =>
-            interaction.followUp({
-                content: `An error has occured while trying to kick!\nError message :\n\`\`\`yml\n${err}\n\`\`\``,
+        try {
+            await memberFixed.kick({ reason: reasonFixed });
+        } catch (err) {
+            console.log(err);
+            return interaction.followUp({
+                content: 'I could not kick that member. Check my role position and permissions.',
                 ephemeral: true,
-            }),
-        );
+            });
+        }
         interaction.followUp({ embeds: [embed] });
     },
 };

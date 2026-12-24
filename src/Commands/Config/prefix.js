@@ -13,26 +13,20 @@ module.exports = {
      * @param {String[]} args
      */
     run: async (client, message, args) => {
-        const res = await args.join(' ');
-        if (!res) return message.reply('Please specify a prefix to change to.');
-        prefixSchema.findOne({ Guild: message.guild.id }, async (err, data) => {
-            if (err) throw err;
-            if (data) {
-                prefixSchema.findOneAndDelete({ Guild: message.guild.id });
-                data = new prefixSchema({
-                    Guild: message.guild.id,
-                    Prefix: res,
-                });
-                data.save();
-                message.channel.send({ content: `Prefix has been updated to **${res}**` });
-            } else {
-                data = new prefixSchema({
-                    Guild: message.guild.id,
-                    Prefix: res,
-                });
-                data.save();
-                message.channel.send({ content: `Custom prefix in this server is now set to **${res}**` });
-            }
-        });
+        const prefix = args.join(' ').trim();
+        if (!prefix || prefix.length > 5 || /\s/.test(prefix)) {
+            return message.reply('Please specify a prefix of at most 5 characters, without spaces.');
+        }
+        try {
+            await prefixSchema.findOneAndUpdate(
+                { Guild: message.guild.id },
+                { Prefix: prefix },
+                { upsert: true, new: true },
+            );
+        } catch (err) {
+            console.log(err);
+            return message.reply('I could not save that prefix. Try again later.');
+        }
+        message.channel.send({ content: `Prefix has been updated to **${prefix}**` });
     },
 };
