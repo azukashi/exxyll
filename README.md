@@ -1,34 +1,32 @@
 [![Banner](https://cdn.upload.systems/uploads/YNdaFvXl.png)](<>)
-[![CI Status](https://img.shields.io/github/actions/workflow/status/gifaldyazkaa/exxyll/lint.yml?branch=master&label=ci&logo=github-actions&style=for-the-badge)](./.github/workflows/Format-checking.yml) [![Repo Size](https://img.shields.io/github/repo-size/gifaldyazkaa/exxyll?logo=github&style=for-the-badge)](https://github.com/gifaldyazkaa/exxyll-origin/graphs/contributors)
+[![CI Status](https://img.shields.io/github/actions/workflow/status/azukashi/exxyll/lint.yml?branch=master&label=ci&logo=github-actions&style=for-the-badge)](./.github/workflows/Format-checking.yml) [![Repo Size](https://img.shields.io/github/repo-size/azukashi/exxyll?logo=github&style=for-the-badge)](https://github.com/azukashi/exxyll/graphs/contributors)
 
-## ➡️ Installing
+## Installing
 
-### 🛠️ Requirements
+### Requirements
 
-A [Node.js](https://nodejs.org) 24 LTS setup with [Bun](https://bun.sh) as the package manager is required.
+Node.js 24 LTS with Bun as the package manager. The bot is written in TypeScript on discord.js v14 and compiles to `dist/` before it runs.
 
-### 📦 Install dependencies
+### Install dependencies
 
 ```bash
 $ bun install
 ```
 
-### 🔑 Create environment variable file
+### Create environment variable file
 
 ```bash
 $ bun run setup-env
 # Fill requested informations & you are ready to go
 ```
 
-### 🏃 Run production server
+### Run production server
 
 ```bash
+$ bun run build
 $ bun start
-#
-# [INFO] Connected to the database!
-# [INFO] Exxyll is Up and Ready to Go!
 ```
 
-## 📄 License
+## License
 
 [Exxyll](#) is Licensed under [MIT License](./LICENSE).
