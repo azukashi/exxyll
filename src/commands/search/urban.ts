@@ -1,5 +1,7 @@
 import { ApplicationCommandOptionType, EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
+import { embedColors } from '../../libs/embed';
+import { textOption } from '../../libs/context';
 
 interface UrbanEntry {
     word: string;
@@ -31,7 +33,7 @@ const command: Command = {
         },
     ],
     async execute(ctx) {
-        const query = (ctx.options.get('query') as string | undefined) ?? ctx.args.join(' ');
+        const query = textOption(ctx, 'query');
         if (!query) return ctx.reply('Please specify a word to search for!');
         const url = new URL('https://api.urbandictionary.com/v0/define');
         url.searchParams.set('term', query);
@@ -43,7 +45,7 @@ const command: Command = {
         const embed = new EmbedBuilder()
             .setTitle(answer.word)
             .setURL(answer.permalink)
-            .setColor('#5865F2')
+            .setColor(embedColors.accent)
             .addFields(
                 { name: 'DEFINITION', value: trim(answer.definition) || 'None' },
                 { name: 'EXAMPLE', value: trim(answer.example) || 'None' },

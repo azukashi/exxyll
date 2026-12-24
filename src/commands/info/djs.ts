@@ -1,5 +1,6 @@
 import { ApplicationCommandOptionType, EmbedBuilder, PermissionFlagsBits, type APIEmbed } from 'discord.js';
 import type { Command } from '../../types';
+import { textOption } from '../../libs/context';
 
 const command: Command = {
     name: 'djs',
@@ -12,7 +13,7 @@ const command: Command = {
         { type: ApplicationCommandOptionType.String, name: 'query', description: 'Text to search', required: true },
     ],
     async execute(ctx) {
-        const query = String(ctx.options.get('query') ?? ctx.args.join(' ')).trim();
+        const query = textOption(ctx, 'query').trim();
         if (!query) return ctx.reply('Please specify a query to search!');
         const res = await fetch(`https://djsdocs.sorta.moe/v2/embed?src=stable&q=${encodeURIComponent(query)}`, {
             signal: AbortSignal.timeout(8000),

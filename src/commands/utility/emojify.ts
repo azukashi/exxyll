@@ -1,5 +1,6 @@
 import { ApplicationCommandOptionType, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
+import { textOption } from '../../libs/context';
 
 const emojify = (text: string) =>
     [...text.toLowerCase()]
@@ -21,7 +22,7 @@ const command: Command = {
         { type: ApplicationCommandOptionType.String, name: 'text', description: 'Text to convert', required: true },
     ],
     async execute(ctx) {
-        const text = String(ctx.options.get('text') ?? ctx.args.join(' ')).trim();
+        const text = textOption(ctx, 'text').trim();
         if (!text) return ctx.reply('Please specify a text!');
         return ctx.send({ content: emojify(text).slice(0, 2000), allowedMentions: { parse: [] } });
     },

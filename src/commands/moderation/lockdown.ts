@@ -1,5 +1,6 @@
 import { ApplicationCommandOptionType, EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
+import { embedColors } from '../../libs/embed';
 
 const command: Command = {
     name: 'lockdown',
@@ -33,7 +34,7 @@ const command: Command = {
                     text: ctx.user.tag,
                     iconURL: ctx.user.displayAvatarURL({ extension: 'png' }),
                 })
-                .setColor('#ED4245')
+                .setColor(embedColors.danger)
                 .setTimestamp();
             return ctx.send({ embeds: [embed] });
         }

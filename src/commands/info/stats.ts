@@ -1,6 +1,7 @@
 import { EmbedBuilder, PermissionFlagsBits, version } from 'discord.js';
 import os from 'node:os';
 import type { Command } from '../../types';
+import { embedColors } from '../../libs/embed';
 
 const command: Command = {
     name: 'stats',
@@ -17,7 +18,7 @@ const command: Command = {
         const embed = new EmbedBuilder()
             .setTitle('Exxyll Stats')
             .setThumbnail(client.user!.displayAvatarURL({ size: 512, extension: 'png' }))
-            .setColor(ctx.guild.members.me?.displayHexColor ?? '#5865F2')
+            .setColor(ctx.guild.members.me?.displayHexColor ?? embedColors.accent)
             .addFields(
                 {
                     name: ':robot: General',

@@ -2,7 +2,7 @@ import { AttachmentBuilder, EmbedBuilder, PermissionFlagsBits } from 'discord.js
 import { exec } from 'node:child_process';
 import { promisify } from 'node:util';
 import type { Command } from '../../types';
-import { isOwner } from '../../utils/permissions';
+import { isOwner } from '../../libs/permissions';
 
 const run = promisify(exec);
 

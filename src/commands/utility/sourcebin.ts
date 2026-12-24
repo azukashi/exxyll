@@ -1,6 +1,7 @@
 import { ApplicationCommandOptionType, PermissionFlagsBits } from 'discord.js';
 import { create } from 'sourcebin';
 import type { Command } from '../../types';
+import { textOption } from '../../libs/context';
 
 const command: Command = {
     name: 'sourcebin',
@@ -14,7 +15,7 @@ const command: Command = {
         { type: ApplicationCommandOptionType.String, name: 'code', description: 'Code to upload', required: true },
     ],
     async execute(ctx) {
-        const content = String(ctx.options.get('code') ?? ctx.args.join(' ')).trim();
+        const content = textOption(ctx, 'code').trim();
         if (!content) return ctx.reply('Please give code to upload!');
         const bin = await create([{ name: 'code.js', content, language: 'javascript' }], {
             title: 'Result Code',

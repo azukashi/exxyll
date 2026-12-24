@@ -1,5 +1,7 @@
 import { ApplicationCommandOptionType, EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
+import { fetchJson } from '../../libs/http';
+import { textOption } from '../../libs/context';
 
 interface JikanManga {
     data?: {
@@ -31,15 +33,10 @@ const command: Command = {
         },
     ],
     async execute(ctx) {
-        const query = (ctx.options.get('title') as string | undefined) ?? ctx.args.join(' ');
+        const query = textOption(ctx, 'title');
         if (!query) return ctx.reply('Please specify a title to search!');
         try {
-            const url = new URL('https://api.jikan.moe/v4/manga');
-            url.searchParams.set('q', query);
-            url.searchParams.set('limit', '1');
-            const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
-            if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
-            const body = (await response.json()) as JikanManga;
+            const body = await fetchJson<JikanManga>('https://api.jikan.moe/v4/manga', { q: query, limit: 1 });
             const manga = body.data?.[0];
             if (!manga) throw new Error('No results found');
             const releaseDate = manga.published?.from

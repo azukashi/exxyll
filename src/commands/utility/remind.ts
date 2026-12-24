@@ -1,8 +1,9 @@
 import { ApplicationCommandOptionType, Colors, EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
-import { scheduleReminder } from '../../utils/reminders';
+import { scheduleReminder } from '../../libs/reminders';
+import { textOption } from '../../libs/context';
 
-function parseDuration(input: string): number | null {
+export function parseDuration(input: string): number | null {
     const match = /^(\d+)\s*(s|m|h|d)$/i.exec(input.trim());
     if (!match) return null;
     const unit = { s: 1000, m: 60000, h: 3600000, d: 86400000 }[match[2]!.toLowerCase() as 's' | 'm' | 'h' | 'd'];
@@ -33,7 +34,7 @@ const command: Command = {
     ],
     async execute(ctx) {
         const time = String(ctx.options.get('time') ?? ctx.args[0] ?? '');
-        const text = String(ctx.options.get('todo') ?? ctx.args.slice(1).join(' ')).trim();
+        const text = textOption(ctx, 'todo', 1).trim();
         if (!time) return ctx.reply('Please set a time for the reminder!');
         if (!text) return ctx.reply('Please state a reminder!');
         if (text.length > 500) return ctx.reply('Maximum reminder length is 500 characters.');

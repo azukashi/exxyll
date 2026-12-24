@@ -1,6 +1,7 @@
 import { EmbedBuilder, Events } from 'discord.js';
 import type { ExxyllClient } from '../types';
 import { Prefix } from '../models/Prefix';
+import { embedColors } from '../libs/embed';
 
 export const register = (client: ExxyllClient): void => {
     const logChannelId = process.env.LOG_CHANNEL_ID || '1337959995542863903';
@@ -30,7 +31,7 @@ export const register = (client: ExxyllClient): void => {
                     ),
                 },
             ])
-            .setColor('#FF0000')
+            .setColor(embedColors.error)
             .setFooter({ text: 'Log Message' })
             .setTimestamp();
         await logChannel.send({ embeds: [embed] }).catch(err => console.error(err));

@@ -1,5 +1,6 @@
 import { ApplicationCommandOptionType, Colors, EmbedBuilder, PermissionFlagsBits, WebhookClient } from 'discord.js';
 import type { Command } from '../../types';
+import { textOption } from '../../libs/context';
 
 const command: Command = {
     name: 'suggest',
@@ -17,7 +18,7 @@ const command: Command = {
         },
     ],
     async execute(ctx) {
-        const query = String(ctx.options.get('suggestion') ?? ctx.args.join(' ')).trim();
+        const query = textOption(ctx, 'suggestion').trim();
         if (!query) return ctx.reply('Please specify a suggestion!');
         const webhookUrl = process.env.SUGGEST_WEBHOOK_URL;
         if (!webhookUrl) return ctx.reply('Suggestions are not configured right now.');

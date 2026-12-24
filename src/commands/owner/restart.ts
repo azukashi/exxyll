@@ -1,6 +1,6 @@
 import { Colors, EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
-import { isOwner } from '../../utils/permissions';
+import { isOwner } from '../../libs/permissions';
 
 const command: Command = {
     name: 'restart',

@@ -1,5 +1,7 @@
 import { EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
+import { fetchJson } from '../../libs/http';
+import { embedColors } from '../../libs/embed';
 
 interface AniListAnime {
     title: { romaji: string };
@@ -34,11 +36,10 @@ const command: Command = {
             );
         }
         try {
-            const response = await fetch(`https://api.trace.moe/search?cutBorders&url=${encodeURIComponent(image)}`, {
-                signal: AbortSignal.timeout(15000),
+            const body = await fetchJson<TraceMoeResult>('https://api.trace.moe/search', {
+                cutBorders: '',
+                url: image,
             });
-            if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
-            const body = (await response.json()) as TraceMoeResult;
             const match = body.result?.[0];
             if (!match) throw new Error('No results found');
             const data = await new AniList().media.anime(match.anilist);
@@ -62,7 +63,7 @@ const command: Command = {
             const embed = new EmbedBuilder()
                 .setTitle(':x: Not found!')
                 .setDescription(`Something went wrong. Maybe the result is not found.\n\`\`\`yml\n${err}\n\`\`\``)
-                .setColor('#FF0000')
+                .setColor(embedColors.error)
                 .setTimestamp();
             return ctx.send({ embeds: [embed] });
         }

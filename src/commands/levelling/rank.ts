@@ -1,7 +1,7 @@
 import { ApplicationCommandOptionType, AttachmentBuilder, PermissionFlagsBits } from 'discord.js';
 import { Font, RankCardBuilder } from 'canvacord';
 import type { Command } from '../../types';
-import { fetchLevel, xpFor } from '../../utils/levelling';
+import { fetchLevel, xpFor } from '../../libs/levelling';
 
 Font.loadDefault();
 
