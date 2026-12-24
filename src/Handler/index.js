@@ -13,10 +13,12 @@ module.exports = async client => {
         const splitted = value.split('/');
         const directory = splitted[splitted.length - 2];
 
-        if (file.name) {
-            const properties = { directory, ...file };
-            client.commands.set(file.name, properties);
+        if (!file.name) {
+            console.log(chalk.yellow.bold('[WARN]'), chalk.white(`Skipped module without a name: ${value}`));
+            return;
         }
+        const properties = { directory, ...file };
+        client.commands.set(file.name, properties);
         if (file.aliases && Array.isArray(file.aliases)) {
             file.aliases.forEach(alias => client.aliases.set(alias, file.name));
         }

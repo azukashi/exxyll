@@ -1,16 +1,11 @@
 const mongoose = require('mongoose');
 const chalk = require('chalk');
-require('dotenv').config();
 
-if (!process.env.MONGO) {
-    process.exit(1);
-}
+module.exports = async () => {
+    if (!process.env.MONGO) throw new Error('Missing required environment variable: MONGO');
 
-mongoose.set('strictQuery', true);
-mongoose.set('strict', true);
-mongoose
-    .connect(process.env.MONGO, {
-        useNewUrlParser: true,
-        useUnifiedTopology: true,
-    })
-    .then(console.log(`${chalk.grey.bold('[INFO]  ')}${chalk.green.bold('Connected to the database!')}`));
+    mongoose.set('strictQuery', true);
+    mongoose.set('strict', true);
+    await mongoose.connect(process.env.MONGO);
+    console.log(`${chalk.grey.bold('[INFO]  ')}${chalk.green.bold('Connected to the database!')}`);
+};
