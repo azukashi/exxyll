@@ -1,6 +1,6 @@
 {
     "name": "exxyll",
-    "version": "2.3.0",
+    "version": "3.0.0",
     "main": "src/index.ts",
     "scripts": {
         "start": "bun src/index.ts",
