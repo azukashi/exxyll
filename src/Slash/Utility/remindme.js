@@ -27,11 +27,16 @@ module.exports = {
      */
     run: async (client, interaction, args) => {
         const [time, todo] = args;
-        if (todo.length > 200)
+        if (todo.length > 500) {
+            return interaction.followUp({ content: 'Maximum reminder length is 500 characters.', ephemeral: true });
+        }
+        const duration = ms(time);
+        if (!duration || duration < 1000 || duration > 7 * 24 * 60 * 60 * 1000) {
             return interaction.followUp({
-                content: 'Maximum reminder length is 500 characters',
+                content: 'Please set a duration between 1 second and 7 days, for example `10m`.',
                 ephemeral: true,
             });
+        }
 
         const setreminderembed = new MessageEmbed()
             .setColor('BLUE')
@@ -43,10 +48,10 @@ module.exports = {
 
         interaction.followUp({ embeds: [setreminderembed] });
 
-        // Pake arrow function () => {} biar keren :v
         setTimeout(async () => {
-            interaction.followUp({
+            interaction.channel.send({
                 content: `<@${interaction.user.id}> Reminder Timeout!`,
+                allowedMentions: { users: [interaction.user.id] },
             });
 
             const alertembed = new MessageEmbed()
@@ -57,7 +62,7 @@ module.exports = {
                 .addFields({ name: '⌛ Reminder ⌛', value: `\`${todo}\`` })
                 .setTimestamp();
 
-            interaction.followUp({ embeds: [alertembed] });
-        }, ms(time));
+            interaction.channel.send({ embeds: [alertembed] });
+        }, duration);
     },
 };

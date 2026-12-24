@@ -29,7 +29,9 @@ module.exports = {
                 utility: '📀',
                 welcoming: '👋',
             };
-            const directories = [...new Set(client.commands.map(cmd => cmd.directory))];
+            const directories = [...new Set(client.commands.map(cmd => cmd.directory))].filter(
+                dir => dir !== 'Owner' || message.author.id === process.env.OWNERID,
+            );
             const formatString = str => `${str[0].toUpperCase()}${str.slice(1).toLowerCase()}`;
 
             const categories = directories.map(dir => {
@@ -54,7 +56,7 @@ module.exports = {
                 .setTitle('Exxyll Help Desk')
                 .setThumbnail(client.user.displayAvatarURL({ size: 512 }))
                 .setDescription(
-                    'Please choose a category in the dropdown menu!\n\nFor information about usage, or something about commands, You can [Read the Docs](https://github.com/gifaldyazkaa/exxyll-origin/blob/master/docs) for more info!',
+                    'Please choose a category in the dropdown menu!\n\nFor information about usage, or something about commands, You can [Read the Docs](https://github.com/azukashi/exxyll) for more info!',
                 )
                 .setColor(color);
 
@@ -87,6 +89,7 @@ module.exports = {
             const collector = message.channel.createMessageComponentCollector({
                 filter,
                 componentType: 'SELECT_MENU',
+                time: 120000,
             });
 
             collector.on('collect', interaction => {
@@ -111,10 +114,14 @@ module.exports = {
 
                 interaction.update({ embeds: [categoryEmbed] });
             });
+
+            collector.on('end', () => {
+                initialMessage.edit({ components: components(true) }).catch(() => {});
+            });
         } catch (err) {
             console.log(err);
             message.channel.send({
-                content: 'Uh oh! Something unexcepted. Try to running command again!',
+                content: 'Uh oh! Something unexpected happened. Try running the command again!',
             });
         }
     },

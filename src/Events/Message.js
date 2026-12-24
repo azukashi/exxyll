@@ -2,6 +2,8 @@ const client = require('../../index');
 const Levels = require('discord-xp');
 const { hasPermissions } = require('../Utility/permissions');
 
+const xpCooldowns = new Map();
+
 client.on('messageCreate', async message => {
     const p = await client.prefix(message);
     if (message.author.bot || !message.guild || !p || !message.content.toLowerCase().startsWith(p)) return;
@@ -20,8 +22,12 @@ client.on('messageCreate', async message => {
         return message.reply({ content: `I need \`${command.botperm || 'SEND_MESSAGES'}\` permission.` });
     }
 
-    const random = Math.floor(Math.random() * 34) + 1;
-    await Levels.appendXp(message.author.id, message.guild.id, random);
+    const cooldownKey = `${message.guild.id}:${message.author.id}`;
+    if ((xpCooldowns.get(cooldownKey) || 0) <= Date.now()) {
+        xpCooldowns.set(cooldownKey, Date.now() + 60000);
+        const random = Math.floor(Math.random() * 34) + 1;
+        await Levels.appendXp(message.author.id, message.guild.id, random);
+    }
 
     await command.run(client, message, args);
 });

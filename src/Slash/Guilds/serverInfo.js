@@ -23,7 +23,7 @@ module.exports = {
         const embed = new MessageEmbed()
             .setTimestamp()
             .setTitle(interaction.guild.name)
-            .setColor('RANDOM')
+            .setColor('#5865F2')
             .setThumbnail(interaction.guild.iconURL({ dynamic: true, size: 512 }))
             .addFields(
                 { name: 'General information', value: `:identification_card: Name: ${interaction.guild.name}\n🆔 ID: ${interaction.guild.id}\n👑 Owner: ${(await interaction.guild.fetchOwner()).user}` },

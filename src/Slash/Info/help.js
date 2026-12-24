@@ -28,7 +28,9 @@ module.exports = {
                 utility: '📀',
                 welcoming: '👋',
             };
-            const directories = [...new Set(client.commands.map(cmd => cmd.directory))];
+            const directories = [...new Set(client.commands.map(cmd => cmd.directory))].filter(
+                dir => dir !== 'Owner' || interaction.user.id === process.env.OWNERID,
+            );
 
             const formatString = str => `${str[0].toUpperCase()}${str.slice(1).toLowerCase()}`;
 
@@ -53,7 +55,7 @@ module.exports = {
                 .setTitle('Exxyll Help Desk')
                 .setThumbnail(client.user.displayAvatarURL({ size: 512 }))
                 .setDescription(
-                    'Please choose a category in the dropdown menu!\n\nFor information about usage, or something about commands, You can [Read the Docs](https://github.com/gifaldyazkaa/exxyll-origin/blob/master/docs) for more info!',
+                    'Please choose a category in the dropdown menu!\n\nFor information about usage, or something about commands, You can [Read the Docs](https://github.com/azukashi/exxyll) for more info!',
                 )
                 .setColor('BLUE');
 
@@ -81,11 +83,12 @@ module.exports = {
                 components: components(false),
             });
 
-            const filter = interaction => interaction.user.id === interaction.user.id;
+            const filter = componentInteraction => componentInteraction.user.id === interaction.user.id;
 
             const collector = interaction.channel.createMessageComponentCollector({
                 filter,
                 componentType: 'SELECT_MENU',
+                time: 120000,
             });
 
             collector.on('collect', interaction => {
@@ -109,9 +112,13 @@ module.exports = {
 
                 interaction.update({ embeds: [categoryEmbed] });
             });
+
+            collector.on('end', () => {
+                initialMessage.edit({ components: components(true) }).catch(() => {});
+            });
         } catch (err) {
             interaction.followUp({
-                content: 'Uh oh! Something unexcepted. Try to running command again!',
+                content: 'Uh oh! Something unexpected happened. Try running the command again!',
                 ephemeral: true,
             });
             console.log(err);

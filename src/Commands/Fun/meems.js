@@ -18,7 +18,7 @@ module.exports = {
         const embed = new MessageEmbed()
             .setTitle(meme.title)
             .setURL(meme.link)
-            .setColor('RANDOM')
+            .setColor('#5865F2')
             .setImage(meme.content.image)
             .setFooter({ text: `r/${meme.subreddit}` });
 
