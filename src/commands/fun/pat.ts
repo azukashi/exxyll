@@ -20,12 +20,14 @@ const command: Command = {
     async execute(ctx) {
         const user = await resolveUser(ctx);
         if (!user) return ctx.reply('Please mention a user!');
-        const response = await fetch('https://api.waifu.pics/sfw/pat', { signal: AbortSignal.timeout(8000) });
+        const response = await fetch('https://nekos.best/api/v2/pat', { signal: AbortSignal.timeout(8000) });
         if (!response.ok) return ctx.reply('The image request failed. Try again later.');
-        const body = (await response.json()) as { url: string };
+        const body = (await response.json()) as { results?: { url: string }[] };
+        const image = body.results?.[0]?.url;
+        if (!image) return ctx.reply('The image request failed. Try again later.');
         const embed = new EmbedBuilder()
             .setTitle(`${ctx.user.username} patting ${user.username}`)
-            .setImage(body.url)
+            .setImage(image)
             .setColor('#FFC0CB')
             .setFooter({ text: ctx.user.tag, iconURL: ctx.user.displayAvatarURL() })
             .setTimestamp();
