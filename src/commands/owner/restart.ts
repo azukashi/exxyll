@@ -1,18 +1,19 @@
 import { Colors, EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
 import { isOwner } from '../../libs/permissions';
+import { config } from '../../libs/config';
 
 const command: Command = {
     name: 'restart',
     description: 'Restart the client',
-    category: 'owner',
+    category: 'Owner',
     aliases: ['reboot'],
     userPermissions: [PermissionFlagsBits.SendMessages],
     botPermissions: [PermissionFlagsBits.SendMessages],
     slash: false,
     prefix: true,
     async execute(ctx) {
-        if (!isOwner(ctx.user.id, process.env.OWNERID)) return;
+        if (!isOwner(ctx.user.id, config.ownerId)) return;
         await ctx.send({
             embeds: [
                 new EmbedBuilder()
@@ -26,7 +27,7 @@ const command: Command = {
                     .setTimestamp(),
             ],
         });
-        const logChannelId = process.env.RESTART_LOG_CHANNEL_ID;
+        const logChannelId = config.restartLogChannelId;
         if (logChannelId) {
             const logChannel = ctx.client.channels.cache.get(logChannelId);
             if (logChannel?.isTextBased() && !logChannel.isDMBased()) {

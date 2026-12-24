@@ -50,7 +50,10 @@ const command: Command = {
             .setTitle('🎱 8ball')
             .addFields(
                 { name: `${ctx.user.username}'s question`, value: question },
-                { name: '8ball says', value: responses[Math.floor(Math.random() * responses.length)] },
+                {
+                    name: '8ball says',
+                    value: responses[Math.floor(Math.random() * responses.length)] ?? 'Ask again later.',
+                },
             )
             .setTimestamp();
         return ctx.send({ embeds: [embed] });

@@ -1,7 +1,7 @@
 import { ApplicationCommandOptionType, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
 
-const units: Record<string, { seconds: number; label: string }> = {
+const units = {
     s: { seconds: 1, label: 'second' },
     min: { seconds: 60, label: 'minute' },
     h: { seconds: 3600, label: 'hour' },
@@ -28,7 +28,7 @@ const command: Command = {
         const match = input.match(/^(\d+)(s|min|h)$/);
         if (!match) return ctx.reply('Use seconds (s), minutes (min), or hours (h), for example `5s`.');
         const amount = Number(match[1]);
-        const unit = units[match[2]];
+        const unit = units[match[2] as keyof typeof units]!;
         const seconds = amount * unit.seconds;
         if (seconds > 21600) return ctx.reply('Slowmode cannot be longer than 6 hours.');
         if (!('setRateLimitPerUser' in ctx.channel)) return ctx.reply('Slowmode is not available in this channel.');

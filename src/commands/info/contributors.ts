@@ -10,7 +10,7 @@ interface Contributor {
 const command: Command = {
     name: 'contributors',
     description: 'List contributors of the exxyll repository',
-    category: 'info',
+    category: 'Info',
     emoji: '<:members:863214932883800138>',
     userPermissions: [PermissionFlagsBits.SendMessages],
     botPermissions: [PermissionFlagsBits.SendMessages],

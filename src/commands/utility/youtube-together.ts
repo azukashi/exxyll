@@ -6,7 +6,7 @@ const YOUTUBE_TOGETHER_APP = '755600276941176913';
 const command: Command = {
     name: 'youtube-together',
     description: 'Start a YouTube Together activity in your voice channel',
-    category: 'utility',
+    category: 'Utility',
     aliases: ['ytt'],
     emoji: '👥',
     userPermissions: [PermissionFlagsBits.SendMessages, PermissionFlagsBits.Connect],

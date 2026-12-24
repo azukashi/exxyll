@@ -14,7 +14,7 @@ const emojify = (text: string) =>
 const command: Command = {
     name: 'emojify',
     description: 'Emojify a text',
-    category: 'utility',
+    category: 'Utility',
     emoji: '🇦',
     userPermissions: [PermissionFlagsBits.SendMessages],
     botPermissions: [PermissionFlagsBits.SendMessages],

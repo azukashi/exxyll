@@ -5,7 +5,7 @@ import { resolveTarget } from '../../libs/context';
 const command: Command = {
     name: 'checkperms',
     description: 'Check user permissions in this guild and channel',
-    category: 'user',
+    category: 'User',
     aliases: ['userperms'],
     emoji: '✅',
     userPermissions: [PermissionFlagsBits.SendMessages],

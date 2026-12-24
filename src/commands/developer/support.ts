@@ -4,7 +4,7 @@ import type { Command } from '../../types';
 const command: Command = {
     name: 'support',
     description: 'Support the developer by donating',
-    category: 'developer',
+    category: 'Developer',
     aliases: ['donate'],
     emoji: '💳',
     userPermissions: [PermissionFlagsBits.SendMessages],
