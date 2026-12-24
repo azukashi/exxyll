@@ -20,13 +20,9 @@ Written in TypeScript on discord.js v14. Bun is the package manager, the runtime
   <a href="#development">Development</a>
 </p>
 
-<img src="https://cdn.upload.systems/uploads/YNdaFvXl.png" width="100%" alt="Exxyll banner" />
-
 </div>
 
 ---
-
-Every command is written once and answers to both a prefix message and a slash interaction, so a fix lands on both surfaces at the same time. Permissions are checked before a command runs, ban and kick report failure when Discord refuses them, reminders survive restarts because they live in MongoDB, and each guild keeps its own prefix and welcome channel.
 
 > [!NOTE]
 > Exxyll is a personal project by Azukashiic. There is no hosted public instance to invite; you run your own copy with your own bot token.
