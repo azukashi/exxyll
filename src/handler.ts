@@ -13,20 +13,29 @@ import {
 import type { Command, CommandContext, ExxyllClient } from './types';
 import { hasPermissions } from './libs/permissions';
 import { appendXp } from './libs/levelling';
+import { logError } from './libs/log';
 
 const xpCooldowns = new Map<string, number>();
 
+setInterval(() => {
+    const now = Date.now();
+    for (const [key, expiresAt] of xpCooldowns) if (expiresAt <= now) xpCooldowns.delete(key);
+}, 300000).unref();
+
 export async function loadCommands(client: ExxyllClient): Promise<void> {
     const root = join(import.meta.dir, 'commands');
+    const paths: string[] = [];
     for (const category of readdirSync(root, { withFileTypes: true })) {
         if (!category.isDirectory()) continue;
         for (const file of readdirSync(join(root, category.name))) {
-            if (!file.endsWith('.js') && !file.endsWith('.ts')) continue;
-            const command = (await import(join(root, category.name, file))).default as Command;
-            if (!command?.name) continue;
-            client.commands.set(command.name, command);
-            for (const alias of command.aliases ?? []) client.aliases.set(alias, command.name);
+            if (file.endsWith('.js') || file.endsWith('.ts')) paths.push(join(root, category.name, file));
         }
+    }
+    const commands = await Promise.all(paths.map(async path => (await import(path)).default as Command));
+    for (const command of commands) {
+        if (!command?.name) continue;
+        client.commands.set(command.name, command);
+        for (const alias of command.aliases ?? []) client.aliases.set(alias, command.name);
     }
 }
 
@@ -62,22 +71,34 @@ function denied(ctx: CommandContext, who: 'user' | 'bot', command: Command): Pro
 }
 
 export async function runCommand(command: Command, ctx: CommandContext): Promise<void> {
-    if (!hasPermissions(ctx.member, command.userPermissions)) {
-        await denied(ctx, 'user', command);
-        return;
+    try {
+        if (!hasPermissions(ctx.member, command.userPermissions)) {
+            await denied(ctx, 'user', command);
+            return;
+        }
+        if (!hasPermissions(ctx.guild.members.me, command.botPermissions)) {
+            await denied(ctx, 'bot', command);
+            return;
+        }
+        await command.execute(ctx);
+    } catch (err) {
+        logError('command', err, {
+            command: command.name,
+            guild: ctx.guild.id,
+            user: ctx.user.id,
+            surface: ctx.interaction ? 'slash' : 'prefix',
+        });
+        await ctx
+            .reply({ content: 'Something went wrong while running that command.', allowedMentions: { parse: [] } })
+            .catch(() => null);
     }
-    if (!hasPermissions(ctx.guild.members.me, command.botPermissions)) {
-        await denied(ctx, 'bot', command);
-        return;
-    }
-    await command.execute(ctx);
 }
 
 export function registerCommandHandlers(client: ExxyllClient): void {
     client.on(Events.MessageCreate, async (message: Message) => {
         if (message.author.bot || !message.guild || !message.member) return;
         const prefix = await client.prefix(message);
-        if (!prefix || !message.content.toLowerCase().startsWith(prefix.toLowerCase())) return;
+        if (!prefix || message.content.slice(0, prefix.length).toLowerCase() !== prefix.toLowerCase()) return;
         const [name, ...args] = message.content.slice(prefix.length).trim().split(/ +/);
         if (!name) return;
         const command =
@@ -101,9 +122,11 @@ export function registerCommandHandlers(client: ExxyllClient): void {
         const cooldownKey = `${message.guild.id}:${message.author.id}`;
         if ((xpCooldowns.get(cooldownKey) ?? 0) <= Date.now()) {
             xpCooldowns.set(cooldownKey, Date.now() + 60000);
-            await appendXp(message.author.id, message.guild.id, Math.floor(Math.random() * 34) + 1).catch(console.log);
+            void appendXp(message.author.id, message.guild.id, Math.floor(Math.random() * 34) + 1).catch(err =>
+                logError('xp', err, { guild: message.guild!.id, user: message.author.id }),
+            );
         }
-        await runCommand(command, ctx).catch(console.log);
+        await runCommand(command, ctx);
     });
 
     client.on(Events.InteractionCreate, async interaction => {
@@ -111,7 +134,9 @@ export function registerCommandHandlers(client: ExxyllClient): void {
         if (!interaction.guild || !interaction.member || !('permissions' in interaction.member)) return;
         const command = client.commands.get(interaction.commandName);
         if (!command) {
-            await interaction.reply({ content: 'That command is not available.', ephemeral: true });
+            await interaction
+                .reply({ content: 'That command is not available.', ephemeral: true })
+                .catch(err => logError('interaction', err, { command: interaction.commandName }));
             return;
         }
         const options = new Map<string, unknown>();
@@ -119,7 +144,12 @@ export function registerCommandHandlers(client: ExxyllClient): void {
             for (const option of interaction.options.data)
                 options.set(option.name, option.value ?? option.user ?? option.channel ?? option.role);
         }
-        await interaction.deferReply();
+        try {
+            await interaction.deferReply();
+        } catch (err) {
+            logError('interaction', err, { command: command.name, guild: interaction.guild.id });
+            return;
+        }
         const ctx: CommandContext = {
             client,
             guild: interaction.guild,
@@ -132,6 +162,6 @@ export function registerCommandHandlers(client: ExxyllClient): void {
             reply: payload => interaction.followUp(payload as never),
             send: payload => interaction.followUp(payload as never),
         };
-        await runCommand(command, ctx).catch(console.log);
+        await runCommand(command, ctx);
     });
 }
