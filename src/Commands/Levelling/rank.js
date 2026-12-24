@@ -1,6 +1,8 @@
 const Levels = require('discord-xp');
 const { Client, Message, MessageEmbed, MessageAttachment } = require('discord.js');
-const canvacord = require('canvacord');
+const { RankCardBuilder, Font } = require('canvacord');
+
+Font.loadDefault();
 
 module.exports = {
     name: 'rank',
@@ -23,21 +25,23 @@ module.exports = {
             });
 
         const reqXP = Levels.xpFor(parseInt(target.level) + 1);
+        const user = member.user || member;
 
-        const rank = new canvacord.Rank()
-            .setAvatar(member.displayAvatarURL({ dynamic: true, format: 'png' }))
-            .setCurrentXP(target.xp)
-            .setRequiredXP(reqXP)
-            .setLevel(target.level)
-            .setRank(1, 'RANK', false)
-            .setBackground('IMAGE', 'https://images-na.ssl-images-amazon.com/images/I/61qBaKk%2B88L._SL1000_.jpg')
-            // .setStatus(Member.presence.status)
-            .setProgressBar('#ffc0cb', 'COLOR')
-            .setUsername(member.username)
-            .setDiscriminator(member.discriminator);
-        rank.build().then(data => {
-            const attachment = new MessageAttachment(data, 'rank.png');
-            message.reply({ files: [attachment] });
-        });
+        try {
+            const data = await new RankCardBuilder()
+                .setAvatar(user.displayAvatarURL({ dynamic: true, format: 'png' }))
+                .setCurrentXP(target.xp)
+                .setRequiredXP(reqXP)
+                .setLevel(target.level)
+                .setRank(1)
+                .setBackground('https://images-na.ssl-images-amazon.com/images/I/61qBaKk%2B88L._SL1000_.jpg')
+                .setUsername(user.username)
+                .setDisplayName(user.username)
+                .build({ format: 'png' });
+            message.reply({ files: [new MessageAttachment(data, 'rank.png')] });
+        } catch (err) {
+            console.log(err);
+            message.reply({ content: 'I could not build that rank card. Try again later.' });
+        }
     },
 };

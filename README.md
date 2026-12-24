@@ -5,25 +5,25 @@
 
 ### 🛠️ Requirements
 
-A [node.js](https://nodejs.org) >= 16.12.0 setup with [pnpm](https://pnpm.io) is highly recommended.
+A [Node.js](https://nodejs.org) 24 LTS setup with [Bun](https://bun.sh) as the package manager is required.
 
 ### 📦 Install dependencies
 
 ```bash
-$ pnpm install
+$ bun install
 ```
 
 ### 🔑 Create environment variable file
 
 ```bash
-$ pnpm run setup-env
+$ bun run setup-env
 # Fill requested informations & you are ready to go
 ```
 
 ### 🏃 Run production server
 
 ```bash
-$ pnpm start
+$ bun start
 #
 # [INFO] Connected to the database!
 # [INFO] Exxyll is Up and Ready to Go!
