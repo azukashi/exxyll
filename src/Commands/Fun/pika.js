@@ -15,7 +15,7 @@ module.exports = {
     run: async (client, message, args) => {
         const text = args.join(' ');
         if (!text) return message.reply('Please specify a text!');
-        let image = `https://api.popcatdev.repl.co/pikachu?text=${encodeURIComponent(text)}`;
+        let image = `https://api.popcat.xyz/pikachu?text=${encodeURIComponent(text)}`;
         let imgae = new MessageAttachment(image, 'poggg pika.png');
         message.channel.send({ files: [imgae] });
     },

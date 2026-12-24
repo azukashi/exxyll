@@ -16,7 +16,9 @@ module.exports = {
     run: async (client, message, args) => {
         const text = args.join(' ');
         if (!text) return message.reply('Please specify a text!');
-        fetch(`https://nekobot.xyz/api/imagegen?type=tweet&username=${message.author.username}&text=${encodeURI(text)}`)
+        fetch(
+            `https://nekobot.xyz/api/imagegen?type=tweet&username=${encodeURIComponent(message.author.username)}&text=${encodeURIComponent(text)}`,
+        )
             .then(res => res.json())
             .then(data => {
                 let embed = new MessageEmbed()

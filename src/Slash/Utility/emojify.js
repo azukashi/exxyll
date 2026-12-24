@@ -1,5 +1,4 @@
 const { Client, CommandInteraction, MessageEmbed } = require('discord.js');
-const fetch = require('node-fetch');
 
 module.exports = {
     name: 'emojify',
@@ -21,17 +20,15 @@ module.exports = {
      */
     run: async (client, interaction, args) => {
         const [text] = args;
-        fetch(`https://luminabot.xyz/api/text/emojify?text=${text}`)
-            .then(res => res.json())
-            .then(body => {
-                interaction.followUp({ content: body.emojifyed });
-            })
-            .catch(err => {
-                interaction.followUp({
-                    content: `An error occured!\nError Message : \n\`\`\`yml\n${err}\n\`\`\``,
-                    ephemeral: true,
-                });
-                console.log(err);
-            });
+        interaction.followUp({ content: emojify(text), allowedMentions: { parse: [] } });
     },
 };
+
+const emojify = text =>
+    [...text.toLowerCase()]
+        .map(char => {
+            if (/[a-z]/.test(char)) return String.fromCodePoint(0x1f1e6 + char.charCodeAt(0) - 97);
+            if (/[0-9]/.test(char)) return `${char}\uFE0F\u20E3`;
+            return char === ' ' ? '   ' : char;
+        })
+        .join(' ');

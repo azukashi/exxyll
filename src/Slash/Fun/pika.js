@@ -20,7 +20,7 @@ module.exports = {
      */
     run: async (client, interaction, args) => {
         const [text] = args;
-        let image = `https://api.popcatdev.repl.co/pikachu?text=${encodeURIComponent(text)}`;
+        let image = `https://api.popcat.xyz/pikachu?text=${encodeURIComponent(text)}`;
         let imgae = new MessageAttachment(image, 'poggg pika.png');
         interaction.followUp({ files: [imgae] });
     },

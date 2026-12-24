@@ -1,5 +1,5 @@
 const { Client, Message, MessageEmbed } = require('discord.js');
-const fetch = require('node-fetch');
+const { fetchJson } = require('../../Utility/fetchJson');
 
 module.exports = {
     name: 'covid',
@@ -25,12 +25,11 @@ module.exports = {
         if (!args[0]) return message.channel.send({ embeds: [noArgs] });
 
         if (args[0] === 'all') {
-            fetch(`https://covid19.mathdro.id/api`)
-                .then(response => response.json())
+            fetchJson('https://disease.sh/v3/covid-19/all')
                 .then(data => {
-                    let confirmed = data.confirmed.value.toLocaleString();
-                    let recovered = data.recovered.value.toLocaleString();
-                    let deaths = data.deaths.value.toLocaleString();
+                    let confirmed = data.cases.toLocaleString();
+                    let recovered = data.recovered.toLocaleString();
+                    let deaths = data.deaths.toLocaleString();
 
                     const embed = new MessageEmbed()
                         .setTitle(`Worldwide COVID-19 Stats 🌎`)
@@ -45,14 +44,14 @@ module.exports = {
                         .setColor('RED');
 
                     message.channel.send({ embeds: [embed] });
-                });
+                })
+                .catch(() => message.channel.send({ content: 'COVID-19 statistics are unavailable right now.' }));
         } else {
-            fetch(`https://covid19.mathdro.id/api/countries/${countries}`)
-                .then(response => response.json())
+            fetchJson(`https://disease.sh/v3/covid-19/countries/${encodeURIComponent(countries)}`)
                 .then(data => {
-                    let confirmed = data.confirmed.value.toLocaleString();
-                    let recovered = data.recovered.value.toLocaleString();
-                    let deaths = data.deaths.value.toLocaleString();
+                    let confirmed = data.cases.toLocaleString();
+                    let recovered = data.recovered.toLocaleString();
+                    let deaths = data.deaths.toLocaleString();
 
                     const embed = new MessageEmbed()
                         .setTitle(`COVID-19 Stats for **${countries}**`)

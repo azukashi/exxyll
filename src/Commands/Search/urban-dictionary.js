@@ -17,13 +17,12 @@ module.exports = {
         let query = args.join(' ');
         if (!query) return message.reply({ content: 'Please specify a word to search for!' });
 
-        query = encodeURIComponent(query);
-
         const {
             data: { list },
-        } = await axios.get(`https://api.urbandictionary.com/v0/define?term=${query}`);
+        } = await axios.get('https://api.urbandictionary.com/v0/define', { params: { term: query }, timeout: 8000 });
 
         const [answer] = list;
+        if (!answer) return message.reply({ content: 'No definition found.' });
 
         message.channel.send({
             embeds: [
