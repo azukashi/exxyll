@@ -12,7 +12,7 @@
         "format": "prettier -w .",
         "setup-env": "./src/Scripts/env_setup.sh"
     },
-    "packageManager": "bun@1.4.4",
+    "packageManager": "bun@1.5.0",
     "engines": {
         "node": "24.x"
     },
@@ -21,16 +21,16 @@
     "dependencies": {
         "@iamtraction/google-translate": "3.0.0",
         "anilist-node": "1.14.1",
-        "axios": "1.22.0",
+        "axios": "1.23.0",
         "canvacord": "6.0.4",
         "chalk": "6.0.1",
         "discord-together": "1.4.2",
         "discord-xp": "1.1.16",
         "discord.js": "13.17.1",
-        "dotenv": "16.3.1",
+        "dotenv": "16.6.1",
         "glob": "8.1.0",
         "moment": "2.31.0",
-        "mongoose": "6.13.13",
+        "mongoose": "6.13.15",
         "ms": "2.1.3",
         "node-fetch": "2.7.0",
         "pretty-ms": "7.0.1",
