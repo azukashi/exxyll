@@ -1,5 +1,6 @@
 import { ApplicationCommandOptionType, AttachmentBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
+import { textOption } from '../../libs/context';
 
 const command: Command = {
     name: 'maps',
@@ -18,7 +19,7 @@ const command: Command = {
         },
     ],
     async execute(ctx) {
-        const location = (ctx.options.get('location') as string | undefined) ?? ctx.args.join(' ');
+        const location = textOption(ctx, 'location');
         if (!location) return ctx.reply('Provide a valid location');
         const site = `https://maps.google.com/?q=${encodeURIComponent(location)}`;
         try {

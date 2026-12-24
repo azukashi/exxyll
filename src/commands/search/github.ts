@@ -1,5 +1,7 @@
 import { ApplicationCommandOptionType, EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
+import { fetchJson } from '../../libs/http';
+import { textOption } from '../../libs/context';
 
 interface GitHubUser {
     login: string;
@@ -32,14 +34,10 @@ const command: Command = {
         },
     ],
     async execute(ctx) {
-        const user = (ctx.options.get('username') as string | undefined) ?? ctx.args.join(' ');
+        const user = textOption(ctx, 'username');
         if (!user) return ctx.reply('Please specify a GitHub username to search!');
         try {
-            const response = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}`, {
-                signal: AbortSignal.timeout(8000),
-            });
-            if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
-            const body = (await response.json()) as GitHubUser;
+            const body = await fetchJson<GitHubUser>(`https://api.github.com/users/${encodeURIComponent(user)}`);
             const creationDate = new Intl.DateTimeFormat('en-US', {
                 dateStyle: 'full',
                 timeStyle: 'short',

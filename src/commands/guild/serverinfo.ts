@@ -1,5 +1,6 @@
 import { ChannelType, EmbedBuilder, PermissionFlagsBits, GuildVerificationLevel } from 'discord.js';
 import type { Command } from '../../types';
+import { embedColors } from '../../libs/embed';
 
 const command: Command = {
     name: 'serverinfo',
@@ -24,7 +25,7 @@ const command: Command = {
         const embed = new EmbedBuilder()
             .setTimestamp()
             .setTitle(guild.name)
-            .setColor('#5865F2')
+            .setColor(embedColors.accent)
             .setThumbnail(guild.iconURL({ extension: 'png', size: 512 }))
             .addFields(
                 {

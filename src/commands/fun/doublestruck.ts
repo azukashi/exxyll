@@ -1,5 +1,6 @@
 import { ApplicationCommandOptionType, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
+import { textOption } from '../../libs/context';
 
 const command: Command = {
     name: 'doublestruck',
@@ -18,7 +19,7 @@ const command: Command = {
         },
     ],
     async execute(ctx) {
-        const text = (ctx.options.get('text') as string | undefined) ?? ctx.args.join(' ');
+        const text = textOption(ctx, 'text');
         if (!text) return ctx.reply('Please specify a text to be converted!');
         const url = new URL('https://api.popcat.xyz/doublestruck');
         url.searchParams.set('text', text);

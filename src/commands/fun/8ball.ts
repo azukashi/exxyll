@@ -1,5 +1,6 @@
 import { ApplicationCommandOptionType, EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
+import { textOption } from '../../libs/context';
 
 const responses = [
     'It is certain',
@@ -41,7 +42,7 @@ const command: Command = {
         },
     ],
     async execute(ctx) {
-        const question = (ctx.options.get('question') as string | undefined) ?? ctx.args.join(' ');
+        const question = textOption(ctx, 'question');
         if (!question) return ctx.reply('Please specify a question!');
         const embed = new EmbedBuilder()
             .setColor('Blue')

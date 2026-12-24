@@ -1,6 +1,6 @@
 import { EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
-import { leaderboard } from '../../utils/levelling';
+import { leaderboard } from '../../libs/levelling';
 
 const command: Command = {
     name: 'leaderboard',

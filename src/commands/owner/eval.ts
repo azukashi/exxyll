@@ -1,7 +1,8 @@
 import { AttachmentBuilder, EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import { inspect } from 'node:util';
 import type { Command } from '../../types';
-import { isOwner } from '../../utils/permissions';
+import { isOwner } from '../../libs/permissions';
+import { embedColors } from '../../libs/embed';
 
 const command: Command = {
     name: 'eval',
@@ -44,7 +45,7 @@ const command: Command = {
                     new EmbedBuilder()
                         .setTitle('Evaluation failed')
                         .setDescription(`Error Logs\n\`\`\`yml\n${String(err).slice(0, 1900)}\n\`\`\``)
-                        .setColor('#FF0000')
+                        .setColor(embedColors.error)
                         .setFooter({ text: `Evaluated by : ${ctx.user.tag}` }),
                 ],
             });

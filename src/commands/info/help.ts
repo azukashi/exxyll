@@ -8,7 +8,8 @@ import {
     type StringSelectMenuInteraction,
 } from 'discord.js';
 import type { Command } from '../../types';
-import { isOwner } from '../../utils/permissions';
+import { isOwner } from '../../libs/permissions';
+import { embedColors } from '../../libs/embed';
 
 const emojis: Record<string, string> = {
     config: '⚙️',
@@ -44,7 +45,7 @@ const command: Command = {
         }
         const categories = [...byCategory.entries()].sort(([a], [b]) => a.localeCompare(b));
         const label = (s: string) => s[0]!.toUpperCase() + s.slice(1);
-        const color = ctx.guild.members.me?.displayHexColor ?? '#5865F2';
+        const color = ctx.guild.members.me?.displayHexColor ?? embedColors.accent;
 
         const menu = (disabled: boolean) =>
             new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(

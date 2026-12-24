@@ -1,5 +1,6 @@
 import { ApplicationCommandOptionType, AttachmentBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
+import { textOption } from '../../libs/context';
 
 const command: Command = {
     name: 'pika',
@@ -18,7 +19,7 @@ const command: Command = {
         },
     ],
     async execute(ctx) {
-        const text = (ctx.options.get('text') as string | undefined) ?? ctx.args.join(' ');
+        const text = textOption(ctx, 'text');
         if (!text) return ctx.reply('Please specify a text!');
         const image = `https://api.popcat.xyz/pikachu?text=${encodeURIComponent(text)}`;
         return ctx.send({ files: [new AttachmentBuilder(image, { name: 'poggg pika.png' })] });

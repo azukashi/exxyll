@@ -1,6 +1,8 @@
 import { ApplicationCommandOptionType, EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
-import { canModerate } from '../../utils/permissions';
+import { canModerate } from '../../libs/permissions';
+import { embedColors } from '../../libs/embed';
+import { textOption } from '../../libs/context';
 
 const command: Command = {
     name: 'ban',
@@ -37,7 +39,7 @@ const command: Command = {
         if (!member.bannable) {
             return ctx.reply('I cannot ban that member. Check my role position and permissions.');
         }
-        const reason = String(ctx.options.get('reason') ?? ctx.args.slice(1).join(' ')) || 'No reason provided';
+        const reason = textOption(ctx, 'reason', 1) || 'No reason provided';
         try {
             await member.ban({ reason });
         } catch (err) {
@@ -52,7 +54,7 @@ const command: Command = {
                 { name: 'Moderator', value: `<@${ctx.user.id}>` },
                 { name: 'Reason', value: reason },
             )
-            .setColor('#ED4245')
+            .setColor(embedColors.danger)
             .setTimestamp();
         return ctx.send({ embeds: [embed] });
     },

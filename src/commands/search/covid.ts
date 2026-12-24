@@ -1,5 +1,6 @@
 import { EmbedBuilder, PermissionFlagsBits } from 'discord.js';
 import type { Command } from '../../types';
+import { fetchJson } from '../../libs/http';
 
 interface CovidStats {
     cases: number;
@@ -34,9 +35,7 @@ const command: Command = {
             ? 'https://disease.sh/v3/covid-19/all'
             : `https://disease.sh/v3/covid-19/countries/${encodeURIComponent(country)}`;
         try {
-            const response = await fetch(url, { signal: AbortSignal.timeout(8000) });
-            if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
-            const data = (await response.json()) as CovidStats;
+            const data = await fetchJson<CovidStats>(url);
             const embed = new EmbedBuilder()
                 .setTitle(worldwide ? 'Worldwide COVID-19 Stats 🌎' : `COVID-19 Stats for **${country}**`)
                 .setThumbnail(thumbnail)
