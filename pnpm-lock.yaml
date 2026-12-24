@@ -16,7 +16,7 @@ importers:
         version: 1.14.0
       axios:
         specifier: 1.6.2
-        version: 1.6.2
+        version: 1.6.2(debug@4.3.4(supports-color@5.5.0))
       canvacord:
         specifier: 5.4.10
         version: 5.4.10
@@ -28,7 +28,7 @@ importers:
         version: 1.3.31
       discord-xp:
         specifier: 1.1.16
-        version: 1.1.16
+        version: 1.1.16(aws4@1.12.0)(supports-color@5.5.0)
       discord.js:
         specifier: 13.17.1
         version: 13.17.1
@@ -39,11 +39,11 @@ importers:
         specifier: 8.1.0
         version: 8.1.0
       moment:
-        specifier: 2.29.4
-        version: 2.29.4
+        specifier: 2.31.0
+        version: 2.31.0
       mongoose:
         specifier: 6.12.3
-        version: 6.12.3
+        version: 6.12.3(supports-color@5.5.0)
       ms:
         specifier: 2.1.3
         version: 2.1.3
@@ -680,14 +680,17 @@ packages:
 
   discord-xp@1.1.16:
     resolution: {integrity: sha512-A5g6utg+0fCLEUl6sS5J5mpr8DAXe5KxBFQnJf89KpQ71Itt0Hdv5/seOBCc6p239nuxEfW9n29peMlLCuvlrg==}
+    deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
 
   discord.js@13.17.1:
     resolution: {integrity: sha512-h13kUf+7ZaP5ZWggzooCxFutvJJvugcAO54oTEIdVr3zQWi0Sf/61S1kETtuY9nVAyYebXR/Ey4C+oWbsgEkew==}
     engines: {node: '>=16.6.0', npm: '>=7.0.0'}
+    deprecated: Version 13 is no longer supported.
 
   discord.js@14.11.0:
     resolution: {integrity: sha512-CkueWYFQ28U38YPR8HgsBR/QT35oPpMbEsTNM30Fs8loBIhnA4s70AwQEoy6JvLcpWWJO7GY0y2BUzZmuBMepQ==}
     engines: {node: '>=16.9.0'}
+    deprecated: This version is deprecated. Please use a newer version
 
   dotenv@16.3.1:
     resolution: {integrity: sha512-IPzF4w4/Rd94bA9imS68tZBaYyBWSCE47V1RGuMrB94iyTOIEwRmVL2x/4An+6mETpLrKJ5hQkB8W4kFAadeIQ==}
@@ -923,8 +926,8 @@ packages:
   moment-duration-format@2.3.2:
     resolution: {integrity: sha512-cBMXjSW+fjOb4tyaVHuaVE/A5TqkukDWiOfxxAjY+PEqmmBQlLwn+8OzwPiG3brouXKY5Un4pBjAeB6UToXHaQ==}
 
-  moment@2.29.4:
-    resolution: {integrity: sha512-5LC9SOxjSc2HF6vO2CyuTDNivEdoz2IvyJJGj6X8DJ0eFyfszE0QiEd+iXmBvUP3WHxSjFH/vIsA0EN00cgr8w==}
+  moment@2.31.0:
+    resolution: {integrity: sha512-0acOTfMiWOheYS4eoWb80yYMb/JLvVv9SHbs2PehaDzfUG0Bw855SKyk0IKTnPGa5+U2bmi3W68l1+sGLX/pvw==}
 
   mongodb-connection-string-url@2.6.0:
     resolution: {integrity: sha512-WvTZlI9ab0QYtTYnuMLgobULWhokRjtC7db9LtcVfJ+Hsnyr5eo6ZtNAt3Ly24XZScGMelOcGtm7lSn0332tPQ==}
@@ -2153,9 +2156,9 @@ snapshots:
 
   aws4@1.12.0: {}
 
-  axios@1.6.2:
+  axios@1.6.2(debug@4.3.4(supports-color@5.5.0)):
     dependencies:
-      follow-redirects: 1.15.2
+      follow-redirects: 1.15.2(debug@4.3.4(supports-color@5.5.0))
       form-data: 4.0.0
       proxy-from-env: 1.1.0
     transitivePeerDependencies:
@@ -2226,7 +2229,7 @@ snapshots:
       '@napi-rs/canvas': 0.1.40
       '@skyra/gifenc': 1.0.1
       chalk: 5.2.0
-      moment: 2.29.4
+      moment: 2.31.0
       moment-duration-format: 2.3.2
       node-fetch: 2.6.7
     transitivePeerDependencies:
@@ -2277,9 +2280,11 @@ snapshots:
     dependencies:
       assert-plus: 1.0.0
 
-  debug@3.1.0:
+  debug@3.1.0(supports-color@5.5.0):
     dependencies:
       ms: 2.0.0
+    optionalDependencies:
+      supports-color: 5.5.0
 
   debug@4.3.4(supports-color@5.5.0):
     dependencies:
@@ -2312,9 +2317,9 @@ snapshots:
       - encoding
       - utf-8-validate
 
-  discord-xp@1.1.16:
+  discord-xp@1.1.16(aws4@1.12.0)(supports-color@5.5.0):
     dependencies:
-      mongoose: 5.13.17
+      mongoose: 5.13.17(aws4@1.12.0)(supports-color@5.5.0)
     transitivePeerDependencies:
       - aws4
       - bson-ext
@@ -2396,7 +2401,9 @@ snapshots:
     dependencies:
       to-regex-range: 5.0.1
 
-  follow-redirects@1.15.2: {}
+  follow-redirects@1.15.2(debug@4.3.4(supports-color@5.5.0)):
+    optionalDependencies:
+      debug: 4.3.4(supports-color@5.5.0)
 
   forever-agent@0.6.1: {}
 
@@ -2572,14 +2579,14 @@ snapshots:
 
   moment-duration-format@2.3.2: {}
 
-  moment@2.29.4: {}
+  moment@2.31.0: {}
 
   mongodb-connection-string-url@2.6.0:
     dependencies:
       '@types/whatwg-url': 8.2.2
       whatwg-url: 11.0.0
 
-  mongodb@3.7.3:
+  mongodb@3.7.3(aws4@1.12.0):
     dependencies:
       bl: 2.2.1
       bson: 1.1.6
@@ -2587,6 +2594,7 @@ snapshots:
       optional-require: 1.1.8
       safe-buffer: 5.2.1
     optionalDependencies:
+      aws4: 1.12.0
       saslprep: 1.0.3
 
   mongodb@4.17.1:
@@ -2600,20 +2608,20 @@ snapshots:
     transitivePeerDependencies:
       - aws-crt
 
-  mongoose-legacy-pluralize@1.0.2(mongoose@5.13.17):
+  mongoose-legacy-pluralize@1.0.2(mongoose@5.13.17(aws4@1.12.0)(supports-color@5.5.0)):
     dependencies:
-      mongoose: 5.13.17
+      mongoose: 5.13.17(aws4@1.12.0)(supports-color@5.5.0)
 
-  mongoose@5.13.17:
+  mongoose@5.13.17(aws4@1.12.0)(supports-color@5.5.0):
     dependencies:
       '@types/bson': 4.0.5
       '@types/mongodb': 3.6.20
       bson: 1.1.6
       kareem: 2.3.2
-      mongodb: 3.7.3
-      mongoose-legacy-pluralize: 1.0.2(mongoose@5.13.17)
+      mongodb: 3.7.3(aws4@1.12.0)
+      mongoose-legacy-pluralize: 1.0.2(mongoose@5.13.17(aws4@1.12.0)(supports-color@5.5.0))
       mpath: 0.8.4
-      mquery: 3.2.5
+      mquery: 3.2.5(supports-color@5.5.0)
       ms: 2.1.2
       optional-require: 1.0.3
       regexp-clone: 1.0.0
@@ -2629,13 +2637,13 @@ snapshots:
       - snappy
       - supports-color
 
-  mongoose@6.12.3:
+  mongoose@6.12.3(supports-color@5.5.0):
     dependencies:
       bson: 4.7.2
       kareem: 2.5.1
       mongodb: 4.17.1
       mpath: 0.9.0
-      mquery: 4.0.3
+      mquery: 4.0.3(supports-color@5.5.0)
       ms: 2.1.3
       sift: 16.0.1
     transitivePeerDependencies:
@@ -2646,17 +2654,17 @@ snapshots:
 
   mpath@0.9.0: {}
 
-  mquery@3.2.5:
+  mquery@3.2.5(supports-color@5.5.0):
     dependencies:
       bluebird: 3.5.1
-      debug: 3.1.0
+      debug: 3.1.0(supports-color@5.5.0)
       regexp-clone: 1.0.0
       safe-buffer: 5.1.2
       sliced: 1.0.1
     transitivePeerDependencies:
       - supports-color
 
-  mquery@4.0.3:
+  mquery@4.0.3(supports-color@5.5.0):
     dependencies:
       debug: 4.3.4(supports-color@5.5.0)
     transitivePeerDependencies:
