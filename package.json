@@ -23,7 +23,7 @@
         "canvacord": "6.0.4",
         "chalk": "6.0.1",
         "discord.js": "14.29.0",
-        "mongoose": "9.13.6",
+        "mongoose": "9.14.2",
         "snakecord": "1.0.9"
     },
     "devDependencies": {
